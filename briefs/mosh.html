@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mosh &amp; Moshy: Company, Role and Recruitment Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17191c; --muted:#626a73; --paper:#ffffff; --bg:#f3f5f7;
+  --line:#dfe3e7; --soft:#f8f9fa; --gold:#0f5257; --gold2:#e7f3f2; --accentlt:#6fcfc9;
+  --green:#236b45; --greenbg:#eaf5ee; --blue:#245b88; --bluebg:#edf4fa;
+  --orange:#8a5b00; --orangebg:#fff4dc; --red:#8b2f2f; --redbg:#faecec;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,Aptos,Arial,sans-serif;line-height:1.58}
+main{max-width:1180px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 34px rgba(0,0,0,.06)}
+.hero{position:relative;background:#101214;color:#fff;padding:48px 56px 38px;border-top:7px solid var(--accentlt)}
+.site-link{position:absolute;top:16px;right:24px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#101214;background:var(--accentlt);text-decoration:none;border-radius:999px;padding:6px 12px;line-height:1}
+.site-link:hover{filter:brightness(1.08);text-decoration:underline}
+.site-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.site-link svg{width:12px;height:12px}
+@media (max-width:560px){.site-link{position:static;margin-bottom:14px}}
+@media (pointer:coarse){.site-link{min-height:44px;padding:0 16px}}
+@media print{.site-link{color:#101214}.site-link::after{content:" (" attr(href) ")";font-weight:400}}
+.hero .eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#c7ccd2;font-weight:600}
+.hero h1{font-size:38px;line-height:1.1;margin:8px 0 10px}
+.hero h1 span{color:var(--accentlt)}
+.hero .sub{max-width:890px;color:#d4d8dc;font-size:16px}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:#b8bec5}
+.hero .meta .badge{margin-right:0}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);padding:10px 54px;border-bottom:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+.nav a{font-size:12px;color:#353a40;text-decoration:none;font-weight:600}
+@media (pointer:coarse){.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}}
+.nav a:hover{color:#000;text-decoration:underline}
+section{padding:34px 56px 6px}
+h2{font-size:27px;margin:0 0 16px;border-bottom:2px solid var(--line);padding-bottom:9px}
+h3{font-size:19px;margin:27px 0 9px}
+h4{font-size:15px;margin:18px 0 7px}
+p{margin:8px 0 12px}
+.small{font-size:12px;font-weight:300;color:var(--muted)}
+.lead{font-size:16px;line-height:1.62}
+.thesis{background:#1b1e22;color:#eef0f2;border-left:7px solid var(--accentlt);border-radius:10px;padding:22px 26px;margin:6px 0 10px;font-size:15.5px}
+.thesis strong{color:var(--accentlt)}
+.thesis .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#aeb5bc;margin-bottom:6px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 20px}
+.card{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:15px}
+.card .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.card .v{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.card .n{font-size:12px;font-weight:300;color:var(--muted);margin-top:4px}
+.callout{margin:17px 0;padding:15px 17px;border-left:5px solid #5d6670;background:#f5f7f8}
+.callout.gold{border-color:var(--gold);background:var(--gold2)}
+.callout.warn{border-color:#b47b00;background:#fff6e4}
+.problem{font-size:19px;font-weight:700;line-height:1.45;margin:12px 0;padding:18px 20px;border:2px solid var(--gold);border-radius:10px;background:#f3faf9}
+.badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;border-radius:999px;padding:3px 8px;margin-right:5px;vertical-align:1px;white-space:nowrap}
+.fact{color:var(--green);background:var(--greenbg)}
+.infer{color:var(--blue);background:var(--bluebg)}
+.hyp{color:var(--orange);background:var(--orangebg)}
+.limit{color:var(--red);background:var(--redbg)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13px}
+th{background:#eef1f3;text-align:left;font-size:12px;padding:9px;border:1px solid #d5dbe0}
+td{padding:9px;border:1px solid #dce1e5;vertical-align:top}
+td.num{white-space:nowrap}
+ul{margin-top:7px}
+li{margin:5px 0}
+.phase{display:grid;grid-template-columns:170px 1fr;gap:14px;border-top:1px solid var(--line);padding:14px 0}
+.phase:first-of-type{border-top:0}
+.phase .label{font-weight:700}
+.refs{margin:18px 0 8px;padding:11px 14px;border-left:4px solid #9aa2aa;background:#f7f8f9;font-size:11.5px;color:#535b64}
+.refs a{color:#174f85;text-decoration:none}
+.refs a:hover{text-decoration:underline}
+.refs{line-height:1.7}
+.refs .sep{color:#6b737b;margin:0 5px}
+.refs.dark .sep{color:#8f979f}
+.refs.dark{background:#1c2024;border-left-color:#5d6670;color:#aeb5bc;margin-top:14px}
+.refs.dark a{color:#9ec5ec}
+button{font-family:inherit}
+svg text{font-family:Lexend,Aptos,Arial,sans-serif}
+td,.v,.tag,.metricrow,.num{font-variant-numeric:tabular-nums}
+.metricbars{display:grid;gap:9px;margin:16px 0}
+.metricrow{display:grid;grid-template-columns:90px 1fr 75px;gap:10px;align-items:center;font-size:12px}
+.barbg{height:12px;background:#eceff1;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#8c4747;border-radius:8px}
+.tag{font-weight:700;text-align:right}
+.timeline td:first-child{font-weight:700;min-width:96px}
+.footer{margin-top:34px;padding:24px 56px 50px;border-top:1px solid var(--line);font-size:11.5px;color:#636b74}
+.notice{font-size:12.5px;border:1px solid #e2c66b;background:#fff9e7;border-radius:8px;padding:12px 14px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.qbox{border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:10px 0;background:#fff}
+.qbox strong{display:block;margin-bottom:4px}
+.story{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:#fff;position:relative}
+.story .rank{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.story h3{margin:0 0 8px;font-size:16.5px;padding-right:50px}
+.story .why{font-size:13.5px;margin:6px 0 10px}
+.star{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;font-size:13.5px;margin:8px 0}
+.star b{color:#fff;background:#3a4047;border-radius:5px;text-align:center;font-size:12px;padding:2px 0;height:22px}
+.story .open{border-left:4px solid var(--gold);background:var(--gold2);padding:9px 12px;font-style:italic;margin:10px 0 6px;font-size:14px}
+.story .meta2{font-size:12px;color:var(--muted)}
+.chartbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 16px 12px;margin:18px 0 22px}
+.chartbox .title{font-weight:700;font-size:14px;margin-bottom:6px}
+.chartcap{font-size:11px;font-weight:300;color:var(--muted);margin-top:6px}
+/* Executive infographic */
+.info{background:#101214;color:#eef0f2;border-radius:14px;padding:26px 26px 22px;margin:8px 0 10px;border-top:6px solid var(--gold)}
+.info h2{color:#fff;border-bottom:1px solid #2e3338;font-size:24px}
+.info .ik{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accentlt);font-weight:600;margin:20px 0 9px}
+.itiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.itile{background:#1c2024;border:1px solid #2e3338;border-radius:10px;padding:12px 13px}
+.itile .v{font-size:26px;font-weight:700;color:#fff;line-height:1.15;letter-spacing:-.01em}
+.itile .l{font-size:12px;font-weight:300;color:#b8bec5;margin-top:5px}
+.itile.neg .v{color:#ff9d8f}
+.itrack{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-top:18px}
+.itrack:before{content:"";position:absolute;left:4%;right:4%;top:24px;height:3px;background:linear-gradient(90deg,#5d6670,var(--accentlt) 60%,#d9534f)}
+.istop{position:relative;text-align:center;font-size:11.5px;color:#cfd4d9;padding-top:18px}
+.istop:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:var(--accentlt);border:3px solid #101214}
+.istop.shock:before{background:#d9534f}
+.istop b{display:block;color:#fff;font-size:13px}
+.ichev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ichev div{background:#2a2f35;padding:12px 14px 12px 22px;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%,6% 50%);font-size:12px;color:#cfd4d9}
+.ichev div:first-child{clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%);padding-left:14px}
+.ichev div:last-child{background:var(--accentlt);color:#101214}
+.ichev b{display:block;font-size:13.5px;color:#fff}
+.ichev div:last-child b{color:#101214}
+.icols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ibox{background:#1c2024;border:1px solid #2e3338;border-radius:10px;padding:13px 15px;font-size:12.5px;color:#d4d8dc}
+.ibox ul{margin:4px 0 0;padding-left:18px}
+.ibox li{margin:4px 0}
+.hrow{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin:7px 0}
+.conf{height:8px;border-radius:6px;background:#2e3338;overflow:hidden}
+.conf i{display:block;height:100%;background:var(--accentlt)}
+.hrow small{grid-column:1/-1;color:#8f979f;margin-top:-5px}
+.iproof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.iproof div{background:#1c2024;border:1px solid #2e3338;border-left:4px solid var(--accentlt);border-radius:8px;padding:10px 11px;font-size:11.5px;color:#aeb5bc}
+.iproof b{display:block;color:#fff;font-size:15px;line-height:1.25;margin-bottom:3px}
+.iproof em{display:block;font-style:normal;color:var(--accentlt);font-weight:600;margin-top:4px;font-size:11px}
+.iq{margin-top:18px;border:2px solid var(--accentlt);border-radius:10px;padding:14px 16px;font-size:16.5px;font-weight:700;color:#fff;text-align:center}
+.info .src{font-size:10.5px;color:#8f979f;margin-top:12px}
+@media (max-width:900px){
+  .itiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .itrack{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+  .itrack:before{display:none}
+  .ichev,.icols{grid-template-columns:1fr}
+  .ichev div,.ichev div:first-child{clip-path:none;padding-left:14px;border-radius:8px}
+  .iproof{grid-template-columns:1fr 1fr}
+  .info{padding:20px 16px}
+}
+@media (max-width:560px){.iproof,.itiles{grid-template-columns:1fr}.itrack{grid-template-columns:1fr 1fr}}
+@media print{.info{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .hero,section,.footer{padding-left:20px;padding-right:20px}
+  .nav{padding-left:20px;padding-right:20px;gap:12px}
+  .phase{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}.problem{font-size:17px}}
+@media print{
+  body{background:#fff}
+  main{box-shadow:none;max-width:none}
+  .nav{display:none}
+  section{padding-top:24px}
+  a{color:inherit}
+  .card,.qbox,.callout,.refs,.story,.chartbox,.thesis{break-inside:avoid}
+  tr{break-inside:avoid}
+}
+
+/* Tables wrap; on phones each row stacks into a card (no sideways scroll) */
+td,th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack thead{display:none}
+  table.stack tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td::before{content:attr(data-label);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  .timeline td:first-child{min-width:0}
+}
+
+/* ===== Dark theme (data-theme="dark" from the briefs page, or device setting) ===== */
+@media screen{
+html[data-theme="dark"]{--ink:#eceff2;--muted:#aab2ba;--paper:#15181b;--bg:#0c0e10;--line:#2e3338;--soft:#1e2226;--gold:#6fcfc9;--gold2:#12292a;--green:#8fd4a8;--greenbg:#143021;--blue:#9cc7ee;--bluebg:#13263a;--orange:#f0c46a;--orangebg:#33280f;--red:#f0a3a3;--redbg:#341b1b;color-scheme:dark}
+html[data-theme="dark"] a{color:#9ec5ec}
+html[data-theme="dark"] main{box-shadow:none}
+html[data-theme="dark"] .site-link{color:#101214}
+html[data-theme="dark"] .nav{background:rgba(21,24,27,.97)}
+html[data-theme="dark"] .nav a{color:#d3dad6}
+html[data-theme="dark"] .nav a:hover{color:#fff}
+html[data-theme="dark"] .callout{background:var(--soft)}
+html[data-theme="dark"] .callout.warn{background:var(--orangebg)}
+html[data-theme="dark"] .problem{background:#0f2224}
+html[data-theme="dark"] th{background:var(--soft);border-color:var(--line)}
+html[data-theme="dark"] td{border-color:var(--line)}
+html[data-theme="dark"] .refs{background:var(--soft);border-left-color:#56625c;color:var(--muted)}
+html[data-theme="dark"] .refs a{color:#9cc7ee}
+html[data-theme="dark"] .refs .sep{color:#8d9a93}
+html[data-theme="dark"] .footer{color:var(--muted)}
+html[data-theme="dark"] .notice{background:#0f2224;border-color:#2a5557}
+html[data-theme="dark"] .qbox, html[data-theme="dark"] .story, html[data-theme="dark"] .chartbox{background:#1b1f23}
+html[data-theme="dark"] .chartbox svg [fill="#5c646d"], html[data-theme="dark"] .chartbox svg [fill="#626a73"], html[data-theme="dark"] .chartbox svg [fill="#6b737c"]{fill:#a7b3ac}
+html[data-theme="dark"] .chartbox svg [stroke="#202428"]{stroke:#dfe3e7}
+html[data-theme="dark"] .chartbox svg [fill="#17191c"]{fill:#e7ece9}
+html[data-theme="dark"] .chartbox svg [stroke="#eceff1"], html[data-theme="dark"] .chartbox svg [stroke="#cfd5da"]{stroke:#2b3832}
+html[data-theme="dark"] .barbg{background:var(--line)}
+html[data-theme="dark"] .story .rank{color:#101214}
+html[data-theme="dark"] .chartbox svg [stroke="#0f5257"]{stroke:#6fcfc9}
+html[data-theme="dark"] .chartbox svg [fill="#0f5257"]{fill:#6fcfc9}
+html[data-theme="dark"] .callout.gold{background:var(--gold2)}
+html[data-theme="dark"] .stock-ranges button{background:#1b1f23;color:var(--ink);border-color:var(--line)}
+}
+@media screen and (prefers-color-scheme:dark){
+html:not([data-theme="light"]){--ink:#eceff2;--muted:#aab2ba;--paper:#15181b;--bg:#0c0e10;--line:#2e3338;--soft:#1e2226;--gold:#6fcfc9;--gold2:#12292a;--green:#8fd4a8;--greenbg:#143021;--blue:#9cc7ee;--bluebg:#13263a;--orange:#f0c46a;--orangebg:#33280f;--red:#f0a3a3;--redbg:#341b1b;color-scheme:dark}
+html:not([data-theme="light"]) a{color:#9ec5ec}
+html:not([data-theme="light"]) main{box-shadow:none}
+html:not([data-theme="light"]) .site-link{color:#101214}
+html:not([data-theme="light"]) .nav{background:rgba(21,24,27,.97)}
+html:not([data-theme="light"]) .nav a{color:#d3dad6}
+html:not([data-theme="light"]) .nav a:hover{color:#fff}
+html:not([data-theme="light"]) .callout{background:var(--soft)}
+html:not([data-theme="light"]) .callout.warn{background:var(--orangebg)}
+html:not([data-theme="light"]) .problem{background:#0f2224}
+html:not([data-theme="light"]) th{background:var(--soft);border-color:var(--line)}
+html:not([data-theme="light"]) td{border-color:var(--line)}
+html:not([data-theme="light"]) .refs{background:var(--soft);border-left-color:#56625c;color:var(--muted)}
+html:not([data-theme="light"]) .refs a{color:#9cc7ee}
+html:not([data-theme="light"]) .refs .sep{color:#8d9a93}
+html:not([data-theme="light"]) .footer{color:var(--muted)}
+html:not([data-theme="light"]) .notice{background:#0f2224;border-color:#2a5557}
+html:not([data-theme="light"]) .qbox, html:not([data-theme="light"]) .story, html:not([data-theme="light"]) .chartbox{background:#1b1f23}
+html:not([data-theme="light"]) .chartbox svg [fill="#5c646d"], html:not([data-theme="light"]) .chartbox svg [fill="#626a73"], html:not([data-theme="light"]) .chartbox svg [fill="#6b737c"]{fill:#a7b3ac}
+html:not([data-theme="light"]) .chartbox svg [stroke="#202428"]{stroke:#dfe3e7}
+html:not([data-theme="light"]) .chartbox svg [fill="#17191c"]{fill:#e7ece9}
+html:not([data-theme="light"]) .chartbox svg [stroke="#eceff1"], html:not([data-theme="light"]) .chartbox svg [stroke="#cfd5da"]{stroke:#2b3832}
+html:not([data-theme="light"]) .barbg{background:var(--line)}
+html:not([data-theme="light"]) .story .rank{color:#101214}
+html:not([data-theme="light"]) .chartbox svg [stroke="#0f5257"]{stroke:#6fcfc9}
+html:not([data-theme="light"]) .chartbox svg [fill="#0f5257"]{fill:#6fcfc9}
+html:not([data-theme="light"]) .callout.gold{background:var(--gold2)}
+html:not([data-theme="light"]) .stock-ranges button{background:#1b1f23;color:var(--ink);border-color:var(--line)}
+}
+
+details.fold{margin:0 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px;padding:6px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2,details.fold>summary h3{display:inline;margin:0}
+details.fold>summary::before{content:"\25B8";font-size:14px;color:var(--gold);transition:none}
+details.fold[open]>summary::before{content:"\25BE"}
+.fold-sum{font-size:13px;color:#5b636b;font-weight:400}
+.to-top{text-align:right;margin:14px 0 0;font-size:12px}
+.to-top a{color:#5b636b;text-decoration:underline;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:24px}
+@media (pointer:coarse){.to-top a{min-height:44px}}
+@media print{details.fold>summary::before,.fold-sum,.to-top{display:none}}
+html[data-theme="dark"] .fold-sum,html[data-theme="dark"] .to-top a{color:#aab3ad}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .fold-sum,html:not([data-theme="light"]) .to-top a{color:#aab3ad}}
+</style>
+</head>
+<body id="top">
+<main>
+
+<header class="hero">
+  <a class="site-link" href="https://www.getmosh.com.au/" target="_blank" rel="noopener" title="Mosh (getmosh.com.au), official website">getmosh.com.au <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 1.5h6v6M10.5 1.5 3 9M9 7.5v3H1.5V3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  <div class="eyebrow">Executive interview preparation • Sydney, Australia</div>
+  <h1><span>Mosh &amp; Moshy</span>: Company, Role and Recruitment Brief</h1>
+  <div class="sub">Data &amp; Analytics Manager, reports to the Chief Product Officer, Surry Hills (hybrid) | Executive infographic, Stage 1 executive briefing, compensation and headcount, Stage 2 company dossier (sections 1 to 7), role deconstruction and Stage 3 top five experiences to lead with.</div>
+  <div class="meta">
+    <span>Prepared: 1 December 2026 (version 1)</span>
+    <span>Candidate: Adam Aziz</span>
+    <span>Currency: A$ unless marked (Hims &amp; Hers deal in US$)</span>
+    <span><span class="badge fact">Observed Fact</span> <span class="badge infer">Strong Inference</span> <span class="badge hyp">Working Hypothesis</span></span>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Report sections">
+  <a href="#infographic">Infographic</a>
+  <a href="#stage1">Executive briefing</a>
+  <a href="#pay">Pay &amp; headcount</a>
+  <a href="#stage2">Company dossier</a>
+  <a href="#role">Role</a>
+  <a href="#stage3">Top 5 stories</a>
+  <a href="#sources">Sources</a>
+</nav>
+<section id="thesis">
+<div class="thesis">
+  <div class="k">Executive Summary</div>
+  Mosh has grown from a <strong>2017 men's hair loss startup</strong> into a <strong>multi-brand subscription health platform</strong> (Mosh, Moshy, The Healthy Mummy and New Zealand) that claims <strong>200,000+ subscribers</strong>. Its last funding round found is the <strong>$25M raise in Jan 2022</strong>, and none has been found since, so growth has most likely been funded from revenue. Since Feb 2026, when Hims &amp; Hers agreed to buy Eucalyptus for up to <strong>US$1.15B</strong>, Mosh has been the <strong>largest independent rival</strong> to a US-backed leader (Strong Inference). The Data &amp; Analytics Manager appears to be the <strong>first dedicated data leader under the Chief Product Officer</strong> (Working Hypothesis), charged with <strong>one trusted view of acquisition, retention and margin</strong>.
+</div>
+<div class="refs"><strong>References:</strong> Summary of Stage 1 and section 7; these links support the specific claims. <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.pharmexec.com/view/hims-hers-enters-1-billion-agreement-acquire-eucalyptus" title="Hims &amp; Hers enters $1 billion agreement to acquire Eucalyptus, Pharmaceutical Executive, Feb 2026">PharmExec: Hims buys Eucalyptus</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://theorg.com/org/mosh/org-chart/james-taylor" title="James Taylor, Chief Product Officer, Mosh org chart, The Org, accessed Dec 2026">The Org: James Taylor</a> <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</section>
+<!-- ============ INFOGRAPHIC ============ -->
+<section id="infographic">
+<div class="info" role="region" aria-label="Executive infographic">
+  <h2>Mosh &amp; Moshy at a glance: why this role, why now, why me?</h2>
+
+  <div class="ik">Observed facts</div>
+  <div class="itiles">
+    <div class="itile"><div class="v">200,000+</div><div class="l">Subscribers to date (Nov 2026, company claim)</div></div>
+    <div class="itile"><div class="v">$17M</div><div class="l">ARR, with 27,000 subscribers (Dec 2021)</div></div>
+    <div class="itile"><div class="v">$25M</div><div class="l">Last funding round found (Jan 2022)</div></div>
+    <div class="itile"><div class="v">~160</div><div class="l">Employees (LinkedIn, Dec 2026)</div></div>
+    <div class="itile neg"><div class="v">US$1.15B</div><div class="l">Hims &amp; Hers deal for rival Eucalyptus (Feb 2026)</div></div>
+  </div>
+
+  <div class="ik">Turning points</div>
+  <div class="itrack">
+    <div class="istop"><b>2017</b>Hair loss goes online</div>
+    <div class="istop"><b>2021 to 2022</b>$10M then $25M; no IPO</div>
+    <div class="istop"><b>2023</b>Weight loss, Moshy, The Healthy Mummy</div>
+    <div class="istop shock"><b>2023 to 2024</b>Rules tighten</div>
+    <div class="istop shock"><b>Feb 2026</b>Rival goes global</div>
+    <div class="istop"><b>Nov 2026</b>Data function gets a leader</div>
+  </div>
+
+  <div class="ik">Strategic evolution</div>
+  <div class="ichev">
+    <div><b>Niche subscription</b>One problem (hair loss), one brand, men</div>
+    <div><b>Multi-brand platform</b>Weight loss, Moshy, The Healthy Mummy, New Zealand</div>
+    <div><b>Efficient challenger</b>Win on efficiency, not capital; trusted data</div>
+  </div>
+
+  <div class="icols" style="margin-top:4px">
+    <div>
+      <div class="ik">Why the role exists now</div>
+      <div class="ibox">
+        <ul>
+          <li><b>More brands, one set of numbers:</b> Mosh, Moshy, The Healthy Mummy and New Zealand all feed the same numbers.</li>
+          <li><b>Rival with US capital:</b> Hims &amp; Hers owns Eucalyptus. No raise found since 2022, so spend must pay back.</li>
+          <li><b>A data leader for the CPO:</b> he owns product, design and data, and wants numbers "that can be trusted".</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="ik">Key working hypotheses</div>
+      <div class="ibox">
+        <div class="hrow"><span><b>H1:</b> Unit economics (CAC, retention, margin per subscriber) now drive decisions</span><div class="conf" aria-label="Medium confidence"><i style="width:55%"></i></div><small>Medium confidence. Test: "Which unit economics do the founders review every month, and which one moves budget?"</small></div>
+        <div class="hrow"><span><b>H2:</b> Marketing attribution is the number leaders trust least today</span><div class="conf" aria-label="Medium to high confidence"><i style="width:72%"></i></div><small>Medium to high confidence. Test: "Which number do marketing and finance argue about most?"</small></div>
+        <div class="hrow"><span><b>H3:</b> This is the data team&#x27;s first dedicated manager</span><div class="conf" aria-label="Medium confidence"><i style="width:55%"></i></div><small>Medium confidence. Test: "Who sets the data team&#x27;s priorities today, and what should the first manager change in 90 days?"</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ik">Candidate positioning: five proof points</div>
+  <div class="iproof">
+    <div><b>62% to 100%</b>KPI consistency across 27 KPIs; escalations to zero<em>Trusted numbers</em></div>
+    <div><b>2.9x value</b>ThoughtSpot vendor deal; weekly users 46 to 196<em>Vendor negotiation, adoption</em></div>
+    <div><b>87%+ of Mac users</b>M5 Air made the standard, 23% cheaper than the M5 14-inch Pro<em>Unit-cost decision</em></div>
+    <div><b>42% less volume</b>dbt and GitHub releases; tables and views 355 to 205<em>Build standards</em></div>
+    <div><b>4 days to near-instant</b>AI assistant with QA; hired and coached the team<em>AI leadership</em></div>
+  </div>
+
+  <div class="iq">How do we give the founders one trusted view of acquisition, retention and margin across Mosh, Moshy, The Healthy Mummy and New Zealand, fast enough to steer marketing spend against a Hims-backed rival?</div>
+
+<div class="refs dark"><strong>References:</strong> Hypotheses are Working Hypotheses to validate in interview; confidence bars are qualitative. <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Shaw and Partners: pre-IPO</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://au.linkedin.com/company/get-mosh" title="Mosh company page, LinkedIn, accessed 1 Dec 2026">LinkedIn: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.pharmexec.com/view/hims-hers-enters-1-billion-agreement-acquire-eucalyptus" title="Hims &amp; Hers enters $1 billion agreement to acquire Eucalyptus, Pharmaceutical Executive, Feb 2026">PharmExec: Hims buys Eucalyptus</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.medicalboard.gov.au/News/2023-09-01-Revised-telehealth-guidelines-now-in-effect.aspx" title="Revised telehealth guidelines now in effect, Medical Board of Australia, 1 Sep 2023">Medical Board: telehealth guidelines</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/update-glucagon-peptide-1-receptor-agonists-glp-1-ras-pharmacy-compounding-changes" title="Update: GLP-1 receptor agonists pharmacy compounding changes, Therapeutic Goods Administration, 2024">TGA: GLP-1 compounding</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.dreamworkhq.com/job/34c291a3-153d-4804-a352-cb78d18acdd6" title="Senior Analytics Engineer, Mosh, Dreamwork job listing, about Nov 2026">Dreamwork: Senior Analytics Engineer</a> <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026) <span class="sep">|</span> Master Resume (23 Nov 2026) <span class="sep">|</span> STAR Skills (27 Nov 2026) <span class="sep">|</span> Additional Evidence (1 Dec 2026)</div>
+</div>
+</section>
+<!-- ============ STAGE 1 ============ -->
+<section id="stage1">
+<h2>Stage 1: One-page Executive Briefing</h2>
+
+<h3>Company in one paragraph</h3>
+<p class="lead"><span class="badge fact">Observed Fact</span> Mosh is a private Sydney telehealth business (legal entity Hairmop Pty Ltd) selling subscription treatment programs: an online questionnaire and doctor consult, then medication delivered from partner pharmacies, billed monthly. Founded in 2017 by Gabriel Baker and David Narunsky for men's hair loss, it now covers weight loss, sexual health, mental health, skin, prostate and diabetes, and runs Moshy for women (2023), The Healthy Mummy (bought 2023) and a New Zealand launch (2025). It claims <strong>200,000+ subscribers</strong>. <span class="badge infer">Strong Inference</span> Its direction: more categories, more markets, and a bigger in-house marketing push in weight loss.</p>
+
+<div class="grid">
+  <div class="card"><div class="k">Subscribers</div><div class="v">200,000+</div><div class="n">Nov 2026, company claim</div></div>
+  <div class="card"><div class="k">Annual recurring revenue</div><div class="v">$17M</div><div class="n">Dec 2021, with 27,000 subscribers; last published</div></div>
+  <div class="card"><div class="k">Employees</div><div class="v">~160</div><div class="n">LinkedIn, Dec 2026 (Dealroom: 154)</div></div>
+  <div class="card"><div class="k">Last round found</div><div class="v">$25M</div><div class="n">Jan 2022; none found since</div></div>
+</div>
+
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.aicd.com.au/about-aicd/authors-speakers/a-g/david-gallop.html" title="David Gallop AM profile, Australian Institute of Company Directors, accessed Dec 2026">AICD: David Gallop</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://itbrief.co.nz/story/digital-gp-platform-launches-in-new-zealand-to-ease-clinic-strain" title="Digital GP platform launches in New Zealand to ease clinic strain, IT Brief NZ, Dec 2025">IT Brief NZ: NZ launch</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://au.linkedin.com/company/get-mosh" title="Mosh company page, LinkedIn, accessed 1 Dec 2026">LinkedIn: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a></div>
+
+<h3>Observed Facts</h3>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Area</th><th>Fact</th><th>Interview relevance</th></tr></thead><tbody>
+<tr><td data-label="Area">Scale</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> 27,000 subscribers and $17M ARR in Dec 2021; 200,000+ subscribers by Nov 2026 (company claim)</td><td data-label="Interview relevance">Subscription maths (churn, LTV) is the core metric set</td></tr>
+<tr><td data-label="Area">Funding</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> $1M (2019, $4M valuation), $10M Series A (Jul 2021), $25M (Jan 2022) from Joe Spector (Hims co-founder), Soul Pattinson and Regal; pre-IPO note at $90M pre-money. No later round found</td><td data-label="Interview relevance">Spend must earn its return</td></tr>
+<tr><td data-label="Area">M&amp;A</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> Bought The Healthy Mummy for A$588,540 in Aug 2023 (seller had paid about A$17M)</td><td data-label="Interview relevance">A second customer base and data model to join up</td></tr>
+<tr><td data-label="Area">Markets</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> Moshy NZ launched 2025 with weight loss</td><td data-label="Interview relevance">Multi-country reporting</td></tr>
+<tr><td data-label="Area">Leadership</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> CPO James Taylor leads product, design and data (ex Afterpay, Xero, Tyro); Chairman David Gallop AM; CMO Nick Holden; CFO, CTO, COO, Chief Medical Officer in place; no CEO listed</td><td data-label="Interview relevance">The role sits inside product, not finance or tech</td></tr>
+<tr><td data-label="Area">Data</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> Senior Analytics Engineer ad (about Nov 2026) owns the dbt and LookML marketing attribution layer; Senior Data Analyst ad (closed Dec 2025) used Segment as the CDP</td><td data-label="Interview relevance">Stack and attribution work already exist</td></tr>
+<tr><td data-label="Area">Trust</td><td data-label="Fact"><span class="badge fact">Observed Fact</span> Telehealth Standards Consortium member (standards launched Mar 2026); claims ISO/IEC 27001:2022</td><td data-label="Interview relevance">Health data governance is a board-level topic</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Shaw and Partners: pre-IPO</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.just-food.com/news/halo-food-sells-the-healthy-mummy-weight-loss-business/" title="Halo Food sells The Healthy Mummy weight loss business, Just Food, Aug 2023">Just Food: Healthy Mummy sale</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://theorg.com/org/mosh/org-chart/james-taylor" title="James Taylor, Chief Product Officer, Mosh org chart, The Org, accessed Dec 2026">The Org: James Taylor</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.dreamworkhq.com/job/34c291a3-153d-4804-a352-cb78d18acdd6" title="Senior Analytics Engineer, Mosh, Dreamwork job listing, about Nov 2026">Dreamwork: Senior Analytics Engineer</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://builtinsydney.au/job/senior-data-analyst/7195121" title="Senior Data Analyst, Mosh, Built In Sydney job listing, closed Dec 2025">Built In: Senior Data Analyst</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.patients.org.au/our-work/telehealth-standards" title="Telehealth standards, Patients Australia, launched Mar 2026">Patients Australia: standards</a></div>
+<h3>Major Turning Points</h3>
+<ol>
+<li><strong>2017: hair loss goes online.</strong> A men's hair loss service from a Bondi flat. <span class="badge fact">Observed Fact</span></li>
+<li><strong>2021 to 2022: venture scale, then no IPO.</strong> $10M, then $25M; the planned 2022 IPO is not found. <span class="badge fact">Observed Fact</span> (raise) <span class="badge infer">Strong Inference</span> (no IPO)</li>
+<li><strong>2023: from men's niche to multi-brand weight loss.</strong> Weight loss, Moshy and The Healthy Mummy all arrive in one year. <span class="badge fact">Observed Fact</span></li>
+<li><strong>2023 to 2024: the rules tighten.</strong> New telehealth guidelines, a compounded GLP-1 ban and TGA ad fines (see section 3 timeline). <span class="badge fact">Observed Fact</span></li>
+<li><strong>Feb 2026: the rival goes global.</strong> Hims &amp; Hers agreed to buy Eucalyptus for up to US$1.15B. Mosh is now the largest independent rival. <span class="badge fact">Observed Fact</span> (deal) <span class="badge infer">Strong Inference</span> (position)</li>
+<li><strong>Nov 2026: building the data function.</strong> Senior Analytics Engineer, then this manager role. <span class="badge fact">Observed Fact</span></li>
+</ol>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.afterpay.com/en-AU/business/access/success-stories/Mosh-healthcare-platform" title="Mosh healthcare platform success story, Afterpay Access, accessed Dec 2026">Afterpay: Mosh story</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.medicalrepublic.com.au/weight-loss-drugs-are-just-an-online-quiz-away/16949" title="Weight loss drugs are just an online quiz away, The Medical Republic, 2023">Medical Republic: weight loss</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.medicalboard.gov.au/News/2023-09-01-Revised-telehealth-guidelines-now-in-effect.aspx" title="Revised telehealth guidelines now in effect, Medical Board of Australia, 1 Sep 2023">Medical Board: telehealth guidelines</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/update-glucagon-peptide-1-receptor-agonists-glp-1-ras-pharmacy-compounding-changes" title="Update: GLP-1 receptor agonists pharmacy compounding changes, Therapeutic Goods Administration, 2024">TGA: GLP-1 compounding</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/telehealth-businesses-fined-over-300000-alleged-unlawful-advertising-weight-loss-medicines" title="Telehealth businesses fined over $300,000 for alleged unlawful advertising of weight loss medicines, Therapeutic Goods Administration, Jul 2024">TGA: telehealth fines</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.pharmexec.com/view/hims-hers-enters-1-billion-agreement-acquire-eucalyptus" title="Hims &amp; Hers enters $1 billion agreement to acquire Eucalyptus, Pharmaceutical Executive, Feb 2026">PharmExec: Hims buys Eucalyptus</a></div>
+<h3>Strategic Evolution</h3>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Phase</th><th>Years</th><th>What it became</th></tr></thead><tbody>
+<tr><td data-label="Phase">Niche subscription</td><td data-label="Years">2017 to 2020</td><td data-label="What it became">One problem (hair loss), one brand, men</td></tr>
+<tr><td data-label="Phase">Funded growth</td><td data-label="Years">2021 to 2022</td><td data-label="What it became">Venture-backed, multi-category men's health, IPO ambition</td></tr>
+<tr><td data-label="Phase">Multi-brand health platform</td><td data-label="Years">2023 to 2025</td><td data-label="What it became">Weight loss, women (Moshy), acquired brand, New Zealand</td></tr>
+<tr><td data-label="Phase"><strong>Efficient challenger</strong></td><td data-label="Years">2026</td><td data-label="What it became">Independent rival to a Hims-owned leader; in-house marketing, standards, data function</td></tr>
+</tbody></table></div>
+<p><span class="badge infer">Strong Inference</span> <strong>Becoming:</strong> from a men's hair loss startup to a multi-brand subscription health platform that has to win on efficiency, not capital.</p>
+<div class="refs"><strong>References:</strong> Inference from Observed Facts and Major Turning Points</div>
+
+<h3>Why the Role Exists Now</h3>
+<div class="callout gold">
+<span class="badge infer">Strong Inference</span><br>
+Four things meet in late 2026:
+<ul>
+<li>More brands, categories and countries feeding the same numbers.</li>
+<li>A rival with US capital behind it.</li>
+<li>No funding round found since 2022, so every marketing dollar must prove its return.</li>
+<li>A CPO who owns product, design and data and needs a data leader beneath him.</li>
+</ul>
+The ad says it directly: "marketing spend, patient retention and clinical operations all feed the same numbers, and you'll make sure those numbers can be trusted."
+</div>
+<div class="refs"><strong>References:</strong> Job Ad (Rezi, 1 Dec 2026) <span class="sep">|</span> Inference from Major Turning Points</div>
+
+<h3>The Real Business Problem</h3>
+<div class="problem">How do we give the founders one trusted view of acquisition, retention and margin across Mosh, Moshy, The Healthy Mummy and New Zealand, fast enough to steer marketing spend against a Hims-backed rival?</div>
+<div class="refs"><strong>References:</strong> Inference from Why the Role Exists Now <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+<p class="to-top"><a href="#top">Back to top</a></p>
+</section>
+<!-- ============ PAY ============ -->
+<section id="pay">
+<h2>Compensation &amp; Headcount</h2>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Measure</th><th>Indicative position</th><th>Evidence / confidence</th></tr></thead><tbody>
+<tr><td data-label="Measure">Global headcount</td><td data-label="Indicative position"><strong>About 154 to 160 employees</strong></td><td data-label="Evidence / confidence"><span class="badge fact">Observed Fact</span> LinkedIn 160 and Dealroom 154 (accessed 1 Dec 2026). The Org shows 82 people (incomplete).</td></tr>
+<tr><td data-label="Measure">Australia headcount</td><td data-label="Indicative position"><strong>About 139</strong></td><td data-label="Evidence / confidence"><span class="badge hyp">Working Hypothesis</span> Dealroom's 90.2% Australia share applied to 154.</td></tr>
+<tr><td data-label="Measure">Sydney headcount</td><td data-label="Indicative position"><strong>Not publicly disclosed</strong></td><td data-label="Evidence / confidence">The Org lists 31 at HQ (incomplete). Some staff are in the Philippines, US and NZ (Dealroom).</td></tr>
+<tr><td data-label="Measure">Data team</td><td data-label="Indicative position"><strong>"Small, senior"</strong>: analytics engineers and analysts</td><td data-label="Evidence / confidence"><span class="badge fact">Observed Fact</span> Job ad. Size not disclosed.</td></tr>
+<tr><td data-label="Measure">Exact-role pay</td><td data-label="Indicative position"><strong>Not disclosed by Mosh.</strong> Dreamwork estimates A$220K to A$290K</td><td data-label="Evidence / confidence"><span class="badge limit">Caution</span> Platform estimate, method and super basis unknown. Not employer data.</td></tr>
+<tr><td data-label="Measure">Benchmark 1: Data Lead (People Management), NSW</td><td data-label="Indicative position">A$165K to A$200K base (avg A$182.5K)</td><td data-label="Evidence / confidence"><span class="badge fact">Observed Fact</span> Robert Walters 2026, base, excludes super and bonus.</td></tr>
+<tr><td data-label="Measure">Benchmark 2: Head of Data, NSW</td><td data-label="Indicative position">A$215K to A$305K base (avg A$260K)</td><td data-label="Evidence / confidence"><span class="badge fact">Observed Fact</span> Robert Walters 2026, base, excludes super and bonus.</td></tr>
+</tbody></table></div>
+<div class="callout gold">
+<strong>Indicative range: A$180K to A$215K base plus super. Anchor: A$200K base plus super (about A$224K with 12% super).</strong><br>
+<span class="badge infer">Strong Inference</span> The role leads a small team and owns strategy and vendors (above Data Lead) but is titled Manager in a 160-person company (below Head of Data). Unchanged from the Salary Check: the only new figure is Dreamwork's estimate, which is a platform estimate, not employer data. It suggests the top of the range is reachable, so don't open below A$200K.<br>
+<strong>Confirm:</strong> base or package, bonus, and any share options.
+</div>
+
+<div class="qbox"><strong>Suggested wording</strong>
+"Based on the scope, leading the team and owning the data strategy and vendors, I'm looking at around $200,000 base plus super. I'm open on how the overall package is structured, including any equity."
+</div>
+
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.robertwalters.com.au/content/dam/robert-walters-redesign/country/australia/files/salary-survey/salary-guide-2026-AU-mid-year.pdf" title="Salary Guide 2026 Australia, mid-year edition, Robert Walters, 2026 (NSW Data, pages 209 to 212)">Robert Walters: Salary Guide 2026</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://au.linkedin.com/company/get-mosh" title="Mosh company page, LinkedIn, accessed 1 Dec 2026">LinkedIn: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://theorg.com/org/mosh" title="Mosh org chart, The Org, accessed 1 Dec 2026">The Org: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.dreamworkhq.com/job/ff3e496d-d454-4479-b3c4-0f6b3ddeeeb6" title="Data &amp; Analytics Manager, Mosh, Dreamwork job listing with pay estimate, accessed Dec 2026">Dreamwork: D&amp;A Manager</a> <span class="sep">|</span> Salary Check (Bree, 1 Dec 2026)</div>
+<p class="to-top"><a href="#top">Back to top</a></p>
+</section>
+<!-- ============ STAGE 2 ============ -->
+<section id="stage2">
+<h2>Stage 2: Full Interview Dossier (first pass)</h2>
+
+<details class="fold" open><summary><h3>1. Company Overview</h3><span class="fold-sum">Private, founder-led; customers to date about 30,000 to 200,000+</span></summary>
+<ul>
+<li><span class="badge fact">Observed Fact</span> <strong>Ownership:</strong> private, founder-led (Gabriel Baker, David Narunsky). Investors: Parc Capital, Justin Mateen, Joe Spector, Washington H. Soul Pattinson, Regal Funds, Thorney. Chairman David Gallop AM.</li>
+<li><span class="badge fact">Observed Fact</span> <strong>Model:</strong> direct-to-consumer subscription. Questionnaire, doctor consult, partner-pharmacy delivery, monthly billing. Price Match Guarantee; weight loss "from $299".</li>
+<li><span class="badge fact">Observed Fact</span> <strong>Brands and markets:</strong> Mosh (men), Moshy (women, AU and NZ), The Healthy Mummy (routes members to Moshy).</li>
+<li><span class="badge infer">Strong Inference</span> <strong>Priorities:</strong> weight loss growth, women's health, NZ, in-house brand marketing, telehealth standards and trust.</li>
+</ul>
+
+<h4>Financial scale</h4>
+<p class="small">Ownership and funding context: Mosh is private and founder-led, and publishes no accounts. The last revenue figure is $17M ARR (Dec 2021), so customers to date are used as the scale measure instead.</p>
+<div class="chartbox">
+  <div class="title">Customers / subscribers to date</div>
+  <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Mosh customers to date rising from about 30,000 in July 2021 to 50,000 plus in January 2022 and 200,000 plus in November 2026">
+    <g font-family="Lexend,Aptos,Arial,sans-serif" font-size="12" fill="#17191c">
+      <text x="8" y="18" font-size="11" fill="#5c646d">Customers (thousands)</text>
+      <line x1="64" y1="220.0" x2="620" y2="220.0" stroke="#cfd5da"/><text x="58" y="224.0" text-anchor="end" font-size="11" fill="#5c646d">0</text><line x1="64" y1="184.0" x2="620" y2="184.0" stroke="#eceff1"/><text x="58" y="188.0" text-anchor="end" font-size="11" fill="#5c646d">50</text><line x1="64" y1="148.0" x2="620" y2="148.0" stroke="#eceff1"/><text x="58" y="152.0" text-anchor="end" font-size="11" fill="#5c646d">100</text><line x1="64" y1="112.0" x2="620" y2="112.0" stroke="#eceff1"/><text x="58" y="116.0" text-anchor="end" font-size="11" fill="#5c646d">150</text><line x1="64" y1="76.0" x2="620" y2="76.0" stroke="#eceff1"/><text x="58" y="80.0" text-anchor="end" font-size="11" fill="#5c646d">200</text><line x1="64" y1="40.0" x2="620" y2="40.0" stroke="#eceff1"/><text x="58" y="44.0" text-anchor="end" font-size="11" fill="#5c646d">250</text>
+      <path d="M110.0 198.4 L154.1 184.0 L580.0 76.0" fill="none" stroke="#0f5257" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="110.0" cy="198.4" r="5" fill="#0f5257"/><text x="110.0" y="186.4" text-anchor="middle" font-weight="700">30K</text><circle cx="154.1" cy="184.0" r="5" fill="#0f5257"/><text x="154.1" y="172.0" text-anchor="middle" font-weight="700">50K+</text><circle cx="580.0" cy="76.0" r="5" fill="#0f5257"/><text x="584.0" y="64.0" text-anchor="end" font-weight="700">200K+</text>
+      <text x="118.0" y="240" text-anchor="end" font-size="11.5" fill="#5c646d">Jul 2021</text><text x="148.1" y="240" text-anchor="start" font-size="11.5" fill="#5c646d">Jan 2022</text><text x="580.0" y="240" text-anchor="end" font-size="11.5" fill="#5c646d">Nov 2026</text>
+    </g>
+  </svg>
+  <div class="chartcap">Customers / subscribers to date, Jul 2021 to Nov 2026, with dates spaced to scale. Jul 2021 (about 30,000) and Jan 2022 (50,000+) from SmartCompany, 18 Jan 2022; Nov 2026 (200,000+ subscribers, Mosh and Moshy, to date) from the Mosh official information page, Nov 2026. Only 3 comparable points exist, short of the usual 5 to 7 years, and nothing is published between 2022 and 2026, so the line between them is not a measured path. No revenue has been published after Dec 2021 ($17M ARR). The Dec 2025 "150,000+ patients a year" figure is a different basis and is not plotted.</div>
+</div>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Shaw and Partners: pre-IPO</a></div>
+
+</details>
+<details class="fold" open><summary><h3>2. How the Company Became What It Is Today</h3><span class="fold-sum">From one problem online to an efficient challenger</span></summary>
+<p><span class="badge infer">Strong Inference</span> Mosh grew by solving one embarrassing, repeat-purchase problem online, then adding the next one. Each new category reused the same machine: a questionnaire, a doctor, a pharmacy and a subscription. Capital arrived in 2021 at the peak of the telehealth boom, with an IPO in view. That window shut in 2022, and the company turned to cheaper growth: weight loss on the GLP-1 wave, a women's brand, and The Healthy Mummy bought out of administration for about 3% of what its seller paid. Regulation then raised the cost of doing it badly. By 2026 the market has consolidated around a Hims-owned leader, and Mosh is the independent challenger that has to know exactly which customers, channels and categories pay back.</p>
+<div class="refs"><strong>References:</strong> Inference from Stage 1, Major Turning Points <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.just-food.com/news/halo-food-sells-the-healthy-mummy-weight-loss-business/" title="Halo Food sells The Healthy Mummy weight loss business, Just Food, Aug 2023">Just Food: Healthy Mummy sale</a></div>
+
+</details>
+<details class="fold" open><summary><h3>3. Chronological Timeline</h3><span class="fold-sum">2017 to Nov 2026, with the customer growth range row</span></summary>
+<div class="tablewrap"><table class="stack timeline">
+<thead><tr><th>Year / Date</th><th>Event</th><th>Evidence</th><th>Why it mattered</th></tr></thead><tbody>
+<tr><td data-label="Year / Date">2017</td><td data-label="Event">Founded in Bondi for men's hair loss</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Subscription model from day one: retention is the business</td></tr>
+<tr><td data-label="Year / Date">Jul 2019</td><td data-label="Event">Trustpilot profile claimed</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Reviews became a trust and acquisition lever</td></tr>
+<tr><td data-label="Year / Date">Aug 2019</td><td data-label="Event">$1M seed at $4M valuation</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">First outside capital</td></tr>
+<tr><td data-label="Year / Date">Jul 2021</td><td data-label="Event">$10M Series A; about 30,000 customers</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Growth funded by marketing spend</td></tr>
+<tr><td data-label="Year / Date">Dec 2021</td><td data-label="Event">27,000 subscribers, $17M ARR; pre-IPO note at $90M pre-money</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Last public revenue figure</td></tr>
+<tr><td data-label="Year / Date">Jan 2022</td><td data-label="Event">$25M raised; 50,000+ customers</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Last funding round found</td></tr>
+<tr><td data-label="Year / Date">Mar 2023</td><td data-label="Event">Weight loss added</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Higher price, higher scrutiny category</td></tr>
+<tr><td data-label="Year / Date">2023</td><td data-label="Event">Moshy launched</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Two brands feeding one set of numbers</td></tr>
+<tr><td data-label="Year / Date">Aug 2023</td><td data-label="Event">The Healthy Mummy bought for A$588,540</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">A third customer base to reconcile</td></tr>
+<tr><td data-label="Year / Date">Sep 2023</td><td data-label="Event">Medical Board telehealth guidelines in effect</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Clinical process and audit data matter more</td></tr>
+<tr><td data-label="Year / Date">Jul 2024</td><td data-label="Event">TGA fines telehealth firms $319,260 over weight-loss ads (Mosh not confirmed)</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Marketing must be compliant and measurable</td></tr>
+<tr><td data-label="Year / Date">Oct 2024</td><td data-label="Event">TGA bans newly compounded GLP-1s</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Product mix and margin shift</td></tr>
+<tr><td data-label="Year / Date">Dec 2025</td><td data-label="Event">Moshy NZ launched; 150,000+ AU patients a year</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Multi-country reporting</td></tr>
+<tr><td data-label="Year / Date">Feb 2026</td><td data-label="Event">Hims &amp; Hers agrees to buy Eucalyptus for up to US$1.15B</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">A rival with deeper pockets: efficiency becomes the edge</td></tr>
+<tr><td data-label="Year / Date">Mar 2026</td><td data-label="Event">Telehealth standards launched; Mosh a consortium member</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Governance of health data on display</td></tr>
+<tr><td data-label="Year / Date">May 2026</td><td data-label="Event">In-house "Weight Loss Without The Judgement" campaign</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Brand spend needs attribution</td></tr>
+<tr><td data-label="Year / Date">Jul 2021 to Nov 2026</td><td data-label="Event">Customers to date rose from about 30,000 to 200,000+</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Nearly 7x the customers: one trusted view of acquisition and retention is now worth far more</td></tr>
+<tr><td data-label="Year / Date">Nov 2026</td><td data-label="Event">Senior Analytics Engineer, then Data &amp; Analytics Manager advertised</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">The data function gets a leader</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Shaw and Partners: pre-IPO</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.medicalrepublic.com.au/weight-loss-drugs-are-just-an-online-quiz-away/16949" title="Weight loss drugs are just an online quiz away, The Medical Republic, 2023">Medical Republic: weight loss</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.just-food.com/news/halo-food-sells-the-healthy-mummy-weight-loss-business/" title="Halo Food sells The Healthy Mummy weight loss business, Just Food, Aug 2023">Just Food: Healthy Mummy sale</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.medicalboard.gov.au/News/2023-09-01-Revised-telehealth-guidelines-now-in-effect.aspx" title="Revised telehealth guidelines now in effect, Medical Board of Australia, 1 Sep 2023">Medical Board: telehealth guidelines</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/telehealth-businesses-fined-over-300000-alleged-unlawful-advertising-weight-loss-medicines" title="Telehealth businesses fined over $300,000 for alleged unlawful advertising of weight loss medicines, Therapeutic Goods Administration, Jul 2024">TGA: telehealth fines</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/update-glucagon-peptide-1-receptor-agonists-glp-1-ras-pharmacy-compounding-changes" title="Update: GLP-1 receptor agonists pharmacy compounding changes, Therapeutic Goods Administration, 2024">TGA: GLP-1 compounding</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://itbrief.co.nz/story/digital-gp-platform-launches-in-new-zealand-to-ease-clinic-strain" title="Digital GP platform launches in New Zealand to ease clinic strain, IT Brief NZ, Dec 2025">IT Brief NZ: NZ launch</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.pharmexec.com/view/hims-hers-enters-1-billion-agreement-acquire-eucalyptus" title="Hims &amp; Hers enters $1 billion agreement to acquire Eucalyptus, Pharmaceutical Executive, Feb 2026">PharmExec: Hims buys Eucalyptus</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.patients.org.au/our-work/telehealth-standards" title="Telehealth standards, Patients Australia, launched Mar 2026">Patients Australia: standards</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.bandt.com.au/mosh-and-moshy-turn-dinner-table-shame-into-weight-loss-without-the-judgement-campaign/" title="Mosh and Moshy turn dinner table shame into Weight Loss Without The Judgement campaign, B&amp;T, May 2026">B&amp;T: campaign</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://au.trustpilot.com/review/getmosh.com.au" title="Mosh reviews, Trustpilot Australia, accessed Dec 2026">Trustpilot: Mosh</a> <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</details>
+<details class="fold" open><summary><h3>4. Observed Facts (additional to Stage 1)</h3><span class="fold-sum">Commercial, operational, leadership, customer and data facts</span></summary>
+<p><span class="badge fact">Observed Fact</span> unless marked.</p>
+<div class="two">
+<div>
+<h4>Financial / commercial</h4>
+<ul>
+<li>Price Match Guarantee; weight loss from $299.</li>
+<li><span class="badge limit">Caution</span> Dealroom revenue band "$1-10M" conflicts with the 2021 $17M ARR and is treated as unreliable.</li>
+</ul>
+<h4>Operational</h4>
+<ul>
+<li>40 doctors and specialists, capacity for 50,000 consults a year (Dec 2025).</li>
+<li>30+ doctors, 20 psychologists, 7 pharmacies (Dec 2021).</li>
+<li>Staff in Australia (90.2%), Philippines, US, NZ.</li>
+</ul>
+<h4>Leadership / strategy</h4>
+<ul>
+<li>AHPRA walked back its asynchronous prescribing wording in Oct 2025.</li>
+<li>NZ launch planned dermatology, travel and GP services.</li>
+</ul>
+</div>
+<div>
+<h4>Customer</h4>
+<ul>
+<li>Trustpilot 2,993 reviews, 4.7, 510 in the last 12 months.</li>
+<li>About 200K monthly web visits (Dealroom).</li>
+</ul>
+<h4>Data / technology</h4>
+<ul>
+<li>Snowflake, Hevo, dbt, Looker/LookML, GitHub Actions (job ad).</li>
+<li>Segment CDP (Dec 2025 ad).</li>
+<li>ISO/IEC 27001:2022 claimed.</li>
+</ul>
+</div>
+</div>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://itbrief.co.nz/story/digital-gp-platform-launches-in-new-zealand-to-ease-clinic-strain" title="Digital GP platform launches in New Zealand to ease clinic strain, IT Brief NZ, Dec 2025">IT Brief NZ: NZ launch</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Shaw and Partners: pre-IPO</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www1.racgp.org.au/newsgp/professional/ahpra-walks-back-telehealth-prescribing-wording" title="AHPRA walks back telehealth prescribing wording, newsGP (RACGP), Oct 2025">RACGP: AHPRA walk-back</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://au.trustpilot.com/review/getmosh.com.au" title="Mosh reviews, Trustpilot Australia, accessed Dec 2026">Trustpilot: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://builtinsydney.au/job/senior-data-analyst/7195121" title="Senior Data Analyst, Mosh, Built In Sydney job listing, closed Dec 2025">Built In: Senior Data Analyst</a> <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</details>
+<details class="fold" open><summary><h3>5. Observed Turning Points (role lens)</h3><span class="fold-sum">What each turning point means for this role</span></summary>
+<p class="small">See Stage 1 for what happened. Relevance to the role is Strong Inference.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Turning point</th><th>Immediate effect</th><th>Longer-term effect</th><th>Relevance to the role</th></tr></thead><tbody>
+<tr><td data-label="Turning point">1. Online hair loss (2017)</td><td data-label="Immediate effect">Subscription revenue</td><td data-label="Longer-term effect">Retention is the economic engine</td><td data-label="Relevance to the role">Churn and LTV are the first metrics to trust</td></tr>
+<tr><td data-label="Turning point">2. Raise, no IPO (2021 to 2022)</td><td data-label="Immediate effect">Marketing-led growth</td><td data-label="Longer-term effect">Growth must fund itself</td><td data-label="Relevance to the role">H1: unit economics drive decisions</td></tr>
+<tr><td data-label="Turning point">3. Multi-brand weight loss (2023)</td><td data-label="Immediate effect">New brands and customer bases</td><td data-label="Longer-term effect">Fragmented data across brands</td><td data-label="Relevance to the role">One customer view across brands</td></tr>
+<tr><td data-label="Turning point">4. Rules tighten (2023 to 2024)</td><td data-label="Immediate effect">Process and ad changes</td><td data-label="Longer-term effect">Compliance cost on growth</td><td data-label="Relevance to the role">Governed health data, audit-ready numbers</td></tr>
+<tr><td data-label="Turning point">5. Rival goes global (2026)</td><td data-label="Immediate effect">Competitive spend pressure</td><td data-label="Longer-term effect">Efficiency as the edge</td><td data-label="Relevance to the role">H2: attribution must hold up when spend is challenged</td></tr>
+<tr><td data-label="Turning point">6. Data function (2026)</td><td data-label="Immediate effect">Analytics engineer, then manager</td><td data-label="Longer-term effect">A standard for how data is built</td><td data-label="Relevance to the role">H3: first manager sets the team's ways of working</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> Inference from Stage 1, Major Turning Points</div>
+</details>
+<details class="fold" open><summary><h3>6. Strategic Evolution (data lens)</h3><span class="fold-sum">The data implication of each phase</span></summary>
+<p class="small">See Stage 1 for the phases.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Phase</th><th>Operating complexity</th><th>Data implication</th></tr></thead><tbody>
+<tr><td data-label="Phase">Niche subscription</td><td data-label="Operating complexity">One product, one funnel</td><td data-label="Data implication">Simple cohort and churn reporting</td></tr>
+<tr><td data-label="Phase">Funded growth</td><td data-label="Operating complexity">Many categories, paid acquisition at scale</td><td data-label="Data implication">CAC by channel and category; payback periods</td></tr>
+<tr><td data-label="Phase">Multi-brand platform</td><td data-label="Operating complexity">Brands, an acquired base, two countries, clinical rules</td><td data-label="Data implication">Identity resolution across brands; consistent definitions; PII and health data controls</td></tr>
+<tr><td data-label="Phase"><strong>Efficient challenger</strong></td><td data-label="Operating complexity">Fewer dollars, more scrutiny</td><td data-label="Data implication">Trusted attribution, margin per subscriber, forecasting, AI use with guardrails</td></tr>
+</tbody></table></div>
+<p><span class="badge infer">Strong Inference</span> <strong>What it is becoming:</strong> see Stage 1, Strategic Evolution.</p>
+<div class="refs"><strong>References:</strong> Inference from Stage 1, Strategic Evolution <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</details>
+<details class="fold" open><summary><h3>7. Business Performance and Market Response (private company signals)</h3><span class="fold-sum">Valuation, growth, headcount and sentiment signals</span></summary>
+<p>No share price: Mosh is not listed and publishes no accounts. These are the closest signals.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Signal</th><th>Evidence</th><th>Reading</th></tr></thead><tbody>
+<tr><td data-label="Signal">Valuation path</td><td data-label="Evidence">$4M (2019) to $90M pre-money offered (Dec 2021)</td><td data-label="Reading"><span class="badge fact">Observed Fact</span> Strong growth story at the 2021 peak</td></tr>
+<tr><td data-label="Signal">No round since Jan 2022</td><td data-label="Evidence">Dealroom and Caplight last valuation 2022</td><td data-label="Reading"><span class="badge fact">Observed Fact</span> (none found) <span class="badge infer">Strong Inference</span> the business has had to fund growth from revenue</td></tr>
+<tr><td data-label="Signal">Customer growth</td><td data-label="Evidence">About 30,000 (Jul 2021) to 200,000+ (Nov 2026)</td><td data-label="Reading"><span class="badge fact">Observed Fact</span></td></tr>
+<tr><td data-label="Signal">Headcount growth</td><td data-label="Evidence">14.1% over the past year (Dealroom, undated)</td><td data-label="Reading"><span class="badge fact">Observed Fact</span> Still hiring</td></tr>
+<tr><td data-label="Signal">Expansion</td><td data-label="Evidence">The Healthy Mummy (2023), NZ (2025), in-house campaign (2026)</td><td data-label="Reading"><span class="badge fact">Observed Fact</span> Investing, not retreating</td></tr>
+<tr><td data-label="Signal">Customer sentiment</td><td data-label="Evidence">Trustpilot 4.7 from 2,993 reviews</td><td data-label="Reading"><span class="badge fact">Observed Fact</span></td></tr>
+<tr><td data-label="Signal">Profitability</td><td data-label="Evidence">Not disclosed</td><td data-label="Reading"><span class="badge limit">Caution</span> Unknown: ask in interview</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Shaw and Partners: pre-IPO</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">SmartCompany: $25M raise</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://au.trustpilot.com/review/getmosh.com.au" title="Mosh reviews, Trustpilot Australia, accessed Dec 2026">Trustpilot: Mosh</a></div>
+</details>
+<p class="to-top"><a href="#top">Back to top</a></p>
+</section>
+<!-- ============ ROLE ============ -->
+<section id="role">
+<details class="fold" open><summary><h2>Role Deconstruction: Data &amp; Analytics Manager</h2><span class="fold-sum">Nine job ad lines, the problem behind each, and the three hypotheses to test</span></summary>
+<p>The ad (posted 30 Nov 2026) describes a hands-on leadership role in Surry Hills (hybrid), reporting to the Chief Product Officer, leading "a small, senior data team" and owning the data strategy.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Job wording</th><th>Underlying management problem</th><th>Likely success signal</th></tr></thead><tbody>
+<tr><td data-label="Job wording">"Be the data voice for our founders and leadership team"</td><td data-label="Underlying management problem">Founders get competing or slow answers</td><td data-label="Likely success signal">Founders quote one dashboard in leadership meetings</td></tr>
+<tr><td data-label="Job wording">"Define the metrics that track our OKRs and targets"</td><td data-label="Underlying management problem">Targets set without agreed definitions</td><td data-label="Likely success signal">Signed-off metric definitions for each OKR</td></tr>
+<tr><td data-label="Job wording">"Lead the data team"</td><td data-label="Underlying management problem">Senior ICs without a manager to set priorities (H3)</td><td data-label="Likely success signal">Clear priorities; the team stays</td></tr>
+<tr><td data-label="Job wording">"Build, buy or retire ... own our data vendor relationships"</td><td data-label="Underlying management problem">Tool sprawl and rising SaaS costs</td><td data-label="Likely success signal">Lower data platform cost per subscriber; documented business cases</td></tr>
+<tr><td data-label="Job wording">"Attribution, acquisition, retention and revenue reporting can be trusted when spend decisions are made"</td><td data-label="Underlying management problem">Marketing and finance disagree on what spend returns (H2)</td><td data-label="Likely success signal">One agreed CAC and payback view by channel and brand</td></tr>
+<tr><td data-label="Job wording">"Connect our product and marketing analytics tools to the data warehouse as one picture"</td><td data-label="Underlying management problem">Segment and product events sit outside the warehouse model</td><td data-label="Likely success signal">Event data joined to subscriptions in Snowflake</td></tr>
+<tr><td data-label="Job wording">"Lift data literacy and our use of AI"</td><td data-label="Underlying management problem">Uneven AI and self-service use</td><td data-label="Likely success signal">Consistent AI guidelines; self-service use up</td></tr>
+<tr><td data-label="Job wording">"Governance (including PII and health data handling and access policies)"</td><td data-label="Underlying management problem">Sensitive health data across brands and countries</td><td data-label="Likely success signal">Access policies documented and audited</td></tr>
+<tr><td data-label="Job wording">"DAG performance and cost, data quality testing, CI/CD on GitHub"</td><td data-label="Underlying management problem">Warehouse cost and reliability as data grows</td><td data-label="Likely success signal">Lower Snowflake spend, fewer failed runs, tests on key models</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> Job Ad (Rezi, 1 Dec 2026) <span class="sep">|</span> Inference from Stage 1</div>
+<h3>Working hypotheses to test</h3>
+<p class="small">Built only from facts in this brief. The same three hypotheses appear in the infographic.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Working hypothesis</th><th>Support</th><th>Limiting evidence</th><th>What would validate it in interview</th></tr></thead><tbody>
+<tr><td data-label="Working hypothesis"><span class="badge hyp">Working Hypothesis</span> <strong>H1 (medium):</strong> With no raise found since 2022, the business is run for capital efficiency, so unit economics (CAC, retention, margin per subscriber) now drive decisions.</td><td data-label="Support">No round found since Jan 2022 (Dealroom and Caplight last valuation 2022). The Healthy Mummy was bought for A$588,540, about 3% of what its seller paid. The ad: marketing spend, patient retention and clinical operations "all feed the same numbers".</td><td data-label="Limiting evidence">Mosh is still expanding (NZ 2025, in-house campaign 2026, headcount up 14.1%). Profitability is not disclosed. A round could exist without being published.</td><td data-label="What would validate it in interview">"Which unit economics do the founders review every month, and which one moves budget?" Validated if CAC, payback or margin per subscriber is named as a decision metric.</td></tr>
+<tr><td data-label="Working hypothesis"><span class="badge hyp">Working Hypothesis</span> <strong>H2 (medium to high):</strong> Marketing attribution is the number leaders trust least today.</td><td data-label="Support">The Senior Analytics Engineer ad owns the dbt and LookML marketing attribution layer. The ad asks that attribution reporting "can be trusted when spend decisions are made". The in-house campaign (May 2026) needs attribution.</td><td data-label="Limiting evidence">An attribution layer already exists and has an owner. No public evidence of disputes over the numbers.</td><td data-label="What would validate it in interview">"Which number do marketing and finance argue about most?" Validated if attribution, CAC or channel payback is the answer.</td></tr>
+<tr><td data-label="Working hypothesis"><span class="badge hyp">Working Hypothesis</span> <strong>H3 (medium):</strong> The data team has been run by senior individual contributors under the CPO, and this is its first dedicated manager.</td><td data-label="Support">The ad describes "a small, senior data team" of analytics engineers and analysts. The CPO leads product, design and data. A Senior Analytics Engineer was advertised just before this role.</td><td data-label="Limiting evidence">Team size is not disclosed. The Org is incomplete (82 people). A previous data lead may exist without a public profile.</td><td data-label="What would validate it in interview">"Who sets the data team's priorities today, and what should the first manager change in 90 days?" Validated if the team has reported straight to the CPO with no data manager.</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://www.dreamworkhq.com/job/34c291a3-153d-4804-a352-cb78d18acdd6" title="Senior Analytics Engineer, Mosh, Dreamwork job listing, about Nov 2026">Dreamwork: Senior Analytics Engineer</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://theorg.com/org/mosh/org-chart/james-taylor" title="James Taylor, Chief Product Officer, Mosh org chart, The Org, accessed Dec 2026">The Org: James Taylor</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Dealroom: Mosh</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.just-food.com/news/halo-food-sells-the-healthy-mummy-weight-loss-business/" title="Halo Food sells The Healthy Mummy weight loss business, Just Food, Aug 2023">Just Food: Healthy Mummy sale</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.bandt.com.au/mosh-and-moshy-turn-dinner-table-shame-into-weight-loss-without-the-judgement-campaign/" title="Mosh and Moshy turn dinner table shame into Weight Loss Without The Judgement campaign, B&amp;T, May 2026">B&amp;T: campaign</a> <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026) <span class="sep">|</span> Inference from Stage 1 and section 7</div>
+</details>
+<p class="to-top"><a href="#top">Back to top</a></p>
+</section>
+<!-- ============ STAGE 3 ============ -->
+<section id="stage3">
+<h2>Stage 3: Top 5 Experiences to Lead With</h2>
+<p>The interviewers will probably want proof of three things: you can <strong>make contested numbers trusted</strong>, you can <strong>think in unit economics and vendor value</strong>, and you can <strong>lead a small senior team</strong> on a modern stack and AI. Each of these five covers a different part of that.</p>
+<div class="story">
+  <div class="rank">1</div>
+  <h3>One trusted set of numbers (Cisco, KPI trust program)</h3>
+  <div class="why"><strong>Why it matters here:</strong> the business problem and the ad's "make sure those numbers can be trusted"; answers H2.</div>
+  <div class="star">
+    <b>S</b><span>Teams saw different numbers for the same KPI, 1 to 5% apart, and asked "which one is right?"</span>
+    <b>T</b><span>Get inconsistency to zero and restore trust in the data team.</span>
+    <b>A</b><span>Moved logic from dashboards into shared SQL views, built master dashboards, plain-English definitions, aligned refresh timings, tripwires on variances above 2%.</span>
+    <b>R</b><span><strong>27 KPIs from 62% to 100% consistent; dashboards 70+ to 46; escalations 3 to 5 a month to zero; workspace health 60% to 93%.</strong></span>
+  </div>
+  <div class="open">"At Cisco, leaders were seeing two versions of the same number, so I made one version the only version."</div>
+  <div class="meta2"><strong>Likely question:</strong> "Tell me about a time you made leaders trust the numbers." · <strong>Source:</strong> STAR Skills (Trusted metrics and KPI Consistency); Master Resume.</div>
+<div class="refs"><strong>References:</strong> Master Resume (23 Nov 2026) <span class="sep">|</span> STAR Skills (27 Nov 2026) <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</div>
+<div class="story">
+  <div class="rank">2</div>
+  <h3>ThoughtSpot: negotiated with the vendor, then drove adoption (Cisco)</h3>
+  <div class="why"><strong>Why it matters here:</strong> owning vendor negotiations, business cases for new tools, reliable self-service and data literacy; internal adoption campaigns are the nearest bridge to marketing.</div>
+  <div class="star">
+    <b>S</b><span>An internal team charged above vendor rates and was slow to upgrade.</span>
+    <b>T</b><span>Get our own instance at lower cost.</span>
+    <b>A</b><span>Negotiated terms and cost directly with ThoughtSpot alongside other data leads; built the capacity case; ran adoption campaigns.</span>
+    <b>R</b><span><strong>2.9x better value, 65% lower cost per million rows, 5x capacity for 1.75x cost; weekly users 46 to 196; queries 8.1K to 19.2K; request workload down 33% (738 hours, $68.9K a year).</strong></span>
+  </div>
+  <div class="open">"I took our self-service tool off a slow internal service, negotiated our own contract and then made sure people actually used it."</div>
+  <div class="meta2"><strong>Likely question:</strong> "How have you handled a vendor negotiation or a build-or-buy decision?" · <strong>Source:</strong> STAR Skills (Self-service analytics; ThoughtSpot capacity case); Master Resume; Additional Evidence.</div>
+<div class="refs"><strong>References:</strong> Master Resume (23 Nov 2026) <span class="sep">|</span> STAR Skills (27 Nov 2026) <span class="sep">|</span> Additional Evidence (1 Dec 2026) <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</div>
+<div class="story">
+  <div class="rank">3</div>
+  <h3>M5 MacBook Air: analysis that changed an executive decision (Cisco)</h3>
+  <div class="why"><strong>Why it matters here:</strong> commercial acumen, unit economics, explaining why numbers moved; answers H1; matches the application form answer.</div>
+  <div class="star">
+    <b>S</b><span>RAM costs and tariffs made M5 MacBook Pros much dearer, hitting the asset budget.</span>
+    <b>T</b><span>Build executive confidence in a cheaper standard device.</span>
+    <b>A</b><span>Scored CPU and RAM use across the fleet, benchmarked against the M5 Air, forecast the cost avoided.</span>
+    <b>R</b><span><strong>Air met 87%+ of Mac users' needs, 1.5x the M4 Pro's performance, 2x the M3's, 23% less than the M5 14-inch Pro. Executives made it the standard.</strong></span>
+  </div>
+  <div class="open">"I'll give you the one I put on the application form, because it's a pure unit-cost decision."</div>
+  <div class="meta2"><strong>Likely question:</strong> "Tell me about a time your analysis changed a commercial decision." · <strong>Source:</strong> STAR Skills (MacBook Air M5 Intro); Master Resume.</div>
+<div class="refs"><strong>References:</strong> Master Resume (23 Nov 2026) <span class="sep">|</span> STAR Skills (27 Nov 2026) <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</div>
+<div class="story">
+  <div class="rank">4</div>
+  <h3>Modern stack and build standards (Cisco, Snowflake and dbt)</h3>
+  <div class="why"><strong>Why it matters here:</strong> "set the standard for how data is built" (SQL, dbt, CI/CD on GitHub, data quality testing, documentation, cost); answers H3.</div>
+  <div class="star">
+    <b>S</b><span>Inconsistent table changes, rework in production, slow troubleshooting, external access risking the warehouse.</span>
+    <b>T</b><span>A scalable, maintainable setup at sensible cost.</span>
+    <b>A</b><span>dbt with a GitHub release cycle and yaml quality tests; lineage and dbt Docs (replacing Alation); privacy purges; star-schema models; secure AWS S3 sharing.</span>
+    <b>R</b><span><strong>Tables and views 355 to 205 (42% less volume), 517.2M stagnant rows removed, warehouse disruptions 1 to 2 a quarter to zero, 200+ stakeholders.</strong></span>
+  </div>
+  <div class="open">"When I got the team onto dbt and GitHub releases, troubleshooting went from days of tracing to following the lineage."</div>
+  <div class="meta2"><strong>Likely question:</strong> "How do you set engineering standards for an analytics team?" · <strong>Source:</strong> STAR Skills (Build resilient data foundations); Additional Evidence 01-Dec-26. <span class="badge limit">Caution</span> Gap: Power BI and ThoughtSpot, not LookML; no Hevo or GitHub Actions.</div>
+<div class="refs"><strong>References:</strong> STAR Skills (27 Nov 2026) <span class="sep">|</span> Additional Evidence (1 Dec 2026) <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</div>
+<div class="story">
+  <div class="rank">5</div>
+  <h3>Leading the team to use AI well (Cisco AI Assistant)</h3>
+  <div class="why"><strong>Why it matters here:</strong> "guide the team to use AI, from LLMs to ML models, consistently to balance efficiency and quality"; people leadership.</div>
+  <div class="star">
+    <b>S</b><span>Support ran with about 40% fewer contractors; case spikes were surprises; analysis took 4 days.</span>
+    <b>T</b><span>Give teams reliable insight before executive escalation.</span>
+    <b>A</b><span>Tripwires at 2 SD (executives) and 1.8 SD (operations); AI assistant in Webex with tested prompt patterns, a SQL knowledge base and a QA process; hired and coached the analysts and engineers.</span>
+    <b>R</b><span><strong>Case-spike analysis 4 days to near-instant; fewer surprise executive escalations.</strong> Separately, AI token waste down 40%.</span>
+  </div>
+  <div class="open">"We'd seen an AI rollout fail on bad data, so I built ours on trusted SQL, with a QA step before anyone relied on it."</div>
+  <div class="meta2"><strong>Likely question:</strong> "How would you lead the team's use of AI without hurting quality?" · <strong>Source:</strong> STAR Skills (AI Assistant); Master Resume; Additional Evidence 01-Dec-26.</div>
+<div class="refs"><strong>References:</strong> Master Resume (23 Nov 2026) <span class="sep">|</span> STAR Skills (27 Nov 2026) <span class="sep">|</span> Additional Evidence (1 Dec 2026) <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026)</div>
+</div>
+<h3>Coverage check</h3>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Requirement</th><th>Match</th><th>Story</th></tr></thead><tbody>
+<tr><td data-label="Requirement">10+ years, leading a team, changed performance</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">1, 5</td></tr>
+<tr><td data-label="Requirement">Mid-sized, tech or product-led business</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">Pace reply to James</td></tr>
+<tr><td data-label="Requirement">Hired, coached, managed</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">5</td></tr>
+<tr><td data-label="Requirement">OKR metrics, commercial recommendations</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">1, 3</td></tr>
+<tr><td data-label="Requirement">Acquisition, retention, revenue, unit economics</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">3</td></tr>
+<tr><td data-label="Requirement">Vendor negotiation, business cases</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">2</td></tr>
+<tr><td data-label="Requirement">Data strategy and roadmap; build, buy or retire</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">2, 4</td></tr>
+<tr><td data-label="Requirement">Marketing attribution and campaigns</td><td data-label="Match"><span class="badge limit">Gap</span> Internal campaigns only</td><td data-label="Story">2 (partly)</td></tr>
+<tr><td data-label="Requirement">Connect across the business</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">1, 5</td></tr>
+<tr><td data-label="Requirement">Data literacy, self-service, AI</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">2, 5</td></tr>
+<tr><td data-label="Requirement">SQL, dbt, data modelling standards</td><td data-label="Match"><span class="badge fact">Strong match</span> LookML gap</td><td data-label="Story">4</td></tr>
+<tr><td data-label="Requirement">Governance, PII, health data</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">4</td></tr>
+<tr><td data-label="Requirement">DAG cost, quality testing, CI/CD</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">4</td></tr>
+<tr><td data-label="Requirement">Snowflake, Hevo, dbt, Looker, GitHub Actions</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">4</td></tr>
+<tr><td data-label="Requirement">Executive presence</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">3</td></tr>
+<tr><td data-label="Requirement">Nice to have: AI, LLMs and ML</td><td data-label="Match"><span class="badge fact">Strong match</span></td><td data-label="Story">5</td></tr>
+<tr><td data-label="Requirement">Nice to have: event analytics, CDP</td><td data-label="Match"><span class="badge limit">Gap</span></td><td data-label="Story">None</td></tr>
+<tr><td data-label="Requirement">Nice to have: Python, Jinja</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">3 (Python)</td></tr>
+<tr><td data-label="Requirement">Nice to have: digital health</td><td data-label="Match"><span class="badge hyp">Partial</span></td><td data-label="Story">4</td></tr>
+</tbody></table></div>
+<div class="refs"><strong>References:</strong> Job Ad (Rezi, 1 Dec 2026) <span class="sep">|</span> Master Resume (23 Nov 2026) <span class="sep">|</span> STAR Skills (27 Nov 2026) <span class="sep">|</span> Additional Evidence (1 Dec 2026)</div>
+<h3>Gaps to prepare for</h3>
+<div class="two">
+<div class="qbox"><strong>1. Marketing attribution</strong>
+"I haven't owned paid-media attribution. What I have done is make contested numbers trusted, and attribution is that problem with more money riding on it. I'd start from the attribution layer your analytics engineer already owns, agree the definitions with Nick's team, and set tripwires on the gaps."</div>
+<div class="qbox"><strong>2. Health data</strong>
+"My sensitive-data experience is employee data under privacy and European Works Council rules: purges, access and responsible use. Health data raises the bar, and the ISO 27001 controls and the telehealth standards give the framework."</div>
+</div>
+<div class="refs"><strong>References:</strong> STAR Skills (27 Nov 2026) <span class="sep">|</span> Master Resume (23 Nov 2026) <span class="sep">|</span> Additional Evidence (1 Dec 2026) <span class="sep">|</span> Job Ad (Rezi, 1 Dec 2026) <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh: official information</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.patients.org.au/our-work/telehealth-standards" title="Telehealth standards, Patients Australia, launched Mar 2026">Patients Australia: standards</a></div>
+<div class="notice"><strong>Not included:</strong> the optional Stage 2 extras (8. Hypothesis Review, 9. Data and AI Opportunities, 10. Probing Questions, 11. Mandatory Final Judgement) were skipped by Adam on 1 Dec 2026. They can be added on request.</div>
+<p class="to-top"><a href="#top">Back to top</a></p>
+</section>
+<!-- ============ SOURCES ============ -->
+<section id="sources">
+<details class="fold" open><summary><h2>Source Register</h2><span class="fold-sum">Every source used, and what it supports</span></summary>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Source</th><th>Used for</th></tr></thead><tbody>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.getmosh.com.au/llm" title="Mosh official company information page, getmosh.com.au, accessed Nov 2026">Mosh official company information page, getmosh.com.au, accessed Nov 2026</a></td><td data-label="Used for">Subscribers (200,000+, Nov 2026), product range, price, doctors and capacity, ISO/IEC 27001 claim. Cited as a reference only.</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.smartcompany.com.au/startupsmart/mosh-taboos-mens-healthcare/" title="Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022">Mosh $25M raise and men&#x27;s healthcare taboos, SmartCompany, 18 Jan 2022</a></td><td data-label="Used for">$25M raise (Jan 2022), customers (about 30,000 Jul 2021; 50,000+ Jan 2022), investors</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://shawandpartners.com.au/shaw-news/shaw-news/2021/men-s-health-player-mosh-joins-pre-ipo-raisers/" title="Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021">Men&#x27;s health player Mosh joins pre-IPO raisers, Shaw and Partners, Dec 2021</a></td><td data-label="Used for">Dec 2021: 27,000 subscribers, $17M ARR, pre-IPO note at $90M pre-money; doctors, psychologists and pharmacies</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://dealroom.co/companies/mosh/" title="Mosh company profile, Dealroom, accessed 1 Dec 2026">Mosh company profile, Dealroom, accessed 1 Dec 2026</a></td><td data-label="Used for">Funding history, headcount (154), Australia share (90.2%), headcount growth, web visits, revenue band (treated as unreliable)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://au.linkedin.com/company/get-mosh" title="Mosh company page, LinkedIn, accessed 1 Dec 2026">Mosh company page, LinkedIn, accessed 1 Dec 2026</a></td><td data-label="Used for">Headcount (160)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://theorg.com/org/mosh" title="Mosh org chart, The Org, accessed 1 Dec 2026">Mosh org chart, The Org, accessed 1 Dec 2026</a></td><td data-label="Used for">Org chart (82 people, 31 at HQ; incomplete)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://theorg.com/org/mosh/org-chart/james-taylor" title="James Taylor, Chief Product Officer, Mosh org chart, The Org, accessed Dec 2026">James Taylor, Chief Product Officer, Mosh org chart, The Org, accessed Dec 2026</a></td><td data-label="Used for">CPO James Taylor's remit and background</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.aicd.com.au/about-aicd/authors-speakers/a-g/david-gallop.html" title="David Gallop AM profile, Australian Institute of Company Directors, accessed Dec 2026">David Gallop AM profile, Australian Institute of Company Directors, accessed Dec 2026</a></td><td data-label="Used for">Chairman David Gallop AM</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.afterpay.com/en-AU/business/access/success-stories/Mosh-healthcare-platform" title="Mosh healthcare platform success story, Afterpay Access, accessed Dec 2026">Mosh healthcare platform success story, Afterpay Access, accessed Dec 2026</a></td><td data-label="Used for">Founding story (2017, Bondi)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.just-food.com/news/halo-food-sells-the-healthy-mummy-weight-loss-business/" title="Halo Food sells The Healthy Mummy weight loss business, Just Food, Aug 2023">Halo Food sells The Healthy Mummy weight loss business, Just Food, Aug 2023</a></td><td data-label="Used for">The Healthy Mummy purchase (A$588,540, Aug 2023)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.medicalrepublic.com.au/weight-loss-drugs-are-just-an-online-quiz-away/16949" title="Weight loss drugs are just an online quiz away, The Medical Republic, 2023">Weight loss drugs are just an online quiz away, The Medical Republic, 2023</a></td><td data-label="Used for">Weight loss category added (Mar 2023)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.medicalboard.gov.au/News/2023-09-01-Revised-telehealth-guidelines-now-in-effect.aspx" title="Revised telehealth guidelines now in effect, Medical Board of Australia, 1 Sep 2023">Revised telehealth guidelines now in effect, Medical Board of Australia, 1 Sep 2023</a></td><td data-label="Used for">Telehealth guidelines (Sep 2023)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/update-glucagon-peptide-1-receptor-agonists-glp-1-ras-pharmacy-compounding-changes" title="Update: GLP-1 receptor agonists pharmacy compounding changes, Therapeutic Goods Administration, 2024">Update: GLP-1 receptor agonists pharmacy compounding changes, Therapeutic Goods Administration, 2024</a></td><td data-label="Used for">Compounded GLP-1 ban (Oct 2024)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.tga.gov.au/news/media-releases/telehealth-businesses-fined-over-300000-alleged-unlawful-advertising-weight-loss-medicines" title="Telehealth businesses fined over $300,000 for alleged unlawful advertising of weight loss medicines, Therapeutic Goods Administration, Jul 2024">Telehealth businesses fined over $300,000 for alleged unlawful advertising of weight loss medicines, Therapeutic Goods Administration, Jul 2024</a></td><td data-label="Used for">TGA fines over weight-loss ads (Jul 2024)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www1.racgp.org.au/newsgp/professional/ahpra-walks-back-telehealth-prescribing-wording" title="AHPRA walks back telehealth prescribing wording, newsGP (RACGP), Oct 2025">AHPRA walks back telehealth prescribing wording, newsGP (RACGP), Oct 2025</a></td><td data-label="Used for">AHPRA prescribing wording walk-back (Oct 2025)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://itbrief.co.nz/story/digital-gp-platform-launches-in-new-zealand-to-ease-clinic-strain" title="Digital GP platform launches in New Zealand to ease clinic strain, IT Brief NZ, Dec 2025">Digital GP platform launches in New Zealand to ease clinic strain, IT Brief NZ, Dec 2025</a></td><td data-label="Used for">Moshy NZ launch (Dec 2025), 150,000+ AU patients a year, planned NZ services</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.pharmexec.com/view/hims-hers-enters-1-billion-agreement-acquire-eucalyptus" title="Hims &amp; Hers enters $1 billion agreement to acquire Eucalyptus, Pharmaceutical Executive, Feb 2026">Hims &amp; Hers enters $1 billion agreement to acquire Eucalyptus, Pharmaceutical Executive, Feb 2026</a></td><td data-label="Used for">Hims &amp; Hers deal for Eucalyptus (up to US$1.15B, Feb 2026)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.patients.org.au/our-work/telehealth-standards" title="Telehealth standards, Patients Australia, launched Mar 2026">Telehealth standards, Patients Australia, launched Mar 2026</a></td><td data-label="Used for">Telehealth standards (Mar 2026) and consortium membership</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.bandt.com.au/mosh-and-moshy-turn-dinner-table-shame-into-weight-loss-without-the-judgement-campaign/" title="Mosh and Moshy turn dinner table shame into Weight Loss Without The Judgement campaign, B&amp;T, May 2026">Mosh and Moshy turn dinner table shame into Weight Loss Without The Judgement campaign, B&amp;T, May 2026</a></td><td data-label="Used for">In-house "Weight Loss Without The Judgement" campaign (May 2026)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://au.trustpilot.com/review/getmosh.com.au" title="Mosh reviews, Trustpilot Australia, accessed Dec 2026">Mosh reviews, Trustpilot Australia, accessed Dec 2026</a></td><td data-label="Used for">Reviews (2,993, 4.7) and profile date</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.dreamworkhq.com/job/34c291a3-153d-4804-a352-cb78d18acdd6" title="Senior Analytics Engineer, Mosh, Dreamwork job listing, about Nov 2026">Senior Analytics Engineer, Mosh, Dreamwork job listing, about Nov 2026</a></td><td data-label="Used for">Senior Analytics Engineer ad: dbt and LookML attribution layer</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://builtinsydney.au/job/senior-data-analyst/7195121" title="Senior Data Analyst, Mosh, Built In Sydney job listing, closed Dec 2025">Senior Data Analyst, Mosh, Built In Sydney job listing, closed Dec 2025</a></td><td data-label="Used for">Senior Data Analyst ad: Segment CDP</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.dreamworkhq.com/job/ff3e496d-d454-4479-b3c4-0f6b3ddeeeb6" title="Data &amp; Analytics Manager, Mosh, Dreamwork job listing with pay estimate, accessed Dec 2026">Data &amp; Analytics Manager, Mosh, Dreamwork job listing with pay estimate, accessed Dec 2026</a></td><td data-label="Used for">Exact-role pay estimate (A$220K to A$290K, platform estimate)</td></tr>
+<tr><td data-label="Source"><a target="_blank" rel="noopener" href="https://www.robertwalters.com.au/content/dam/robert-walters-redesign/country/australia/files/salary-survey/salary-guide-2026-AU-mid-year.pdf" title="Salary Guide 2026 Australia, mid-year edition, Robert Walters, 2026 (NSW Data, pages 209 to 212)">Salary Guide 2026 Australia, mid-year edition, Robert Walters, 2026 (NSW Data, pages 209 to 212)</a></td><td data-label="Used for">Pay benchmarks: Data Lead (People Management) and Head of Data, NSW</td></tr>
+<tr><td data-label="Source">Job Ad (Rezi, 1 Dec 2026), saved from <a target="_blank" rel="noopener" href="https://getmosh.bamboohr.com/careers/174" title="Data &amp; Analytics Manager, Mosh, BambooHR careers, posted 30 Nov 2026">BambooHR careers</a></td><td data-label="Used for">Role scope, reporting line, team, stack, quoted wording</td></tr>
+<tr><td data-label="Source">Master Resume (23 Nov 2026)</td><td data-label="Used for">Stage 3 stories and proof points</td></tr>
+<tr><td data-label="Source">STAR Skills (27 Nov 2026)</td><td data-label="Used for">Stage 3 stories (S/T/A/R detail)</td></tr>
+<tr><td data-label="Source">Additional Evidence (1 Dec 2026)</td><td data-label="Used for">Stories 2, 4 and 5 figures</td></tr>
+<tr><td data-label="Source">Salary Check (Bree, 1 Dec 2026)</td><td data-label="Used for">Pay range, anchor and benchmarks</td></tr>
+</tbody></table></div>
+</details>
+<p class="to-top"><a href="#top">Back to top</a></p>
+</section>
+<footer class="footer">
+<p><strong>Evidence labels.</strong> <span class="badge fact">Observed Fact</span> directly supported by a cited source. <span class="badge infer">Strong Inference</span> multiple facts point to it. <span class="badge hyp">Working Hypothesis</span> plausible, needs validation in interview. <span class="badge limit">Caution</span> a limit on the evidence.</p>
+<p>All figures in A$ unless marked; the Hims &amp; Hers deal for Eucalyptus is in US$. Mosh is private and unlisted, so there is no share price section. Pay benchmarks are base salary and exclude super and bonus unless stated. Prepared 1 December 2026 for Adam Aziz's interview preparation. Version 1.</p>
+</footer>
+</main>
+<script>
+(function(){try{if(window.matchMedia('(max-width:767px)').matches){document.querySelectorAll('details.fold').forEach(function(d){d.removeAttribute('open')})}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details.fold').forEach(function(d){d.setAttribute('open','')})})}catch(e){}})();
+</script>
+</body>
+</html>
