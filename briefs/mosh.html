@@ -253,6 +253,40 @@ details.fold[open]>summary::before{content:"\25BE"}
 @media print{details.fold>summary::before,.fold-sum,.to-top{display:none}}
 html[data-theme="dark"] .fold-sum,html[data-theme="dark"] .to-top a{color:#aab3ad}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .fold-sum,html:not([data-theme="light"]) .to-top a{color:#aab3ad}}
+
+.tlv-fig{margin:6px 0 22px;padding:18px 20px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.tlv-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.tlv-legend span{display:inline-flex;align-items:center;gap:6px}
+.tlv-legend .k{display:inline-block;width:11px;height:11px;border-radius:50%}
+.tlv-legend .k.bar{border-radius:3px;width:8px;height:14px}
+.k.co,.tlv-dot.co span{background:var(--gold)}.k.sh,.tlv-dot.sh span{background:var(--red)}.k.role,.tlv-dot.role span{background:var(--blue)}.k.bar,.tlv-bar{background:var(--gold)}
+.tlv{max-width:720px;display:grid;grid-template-columns:76px 22px minmax(0,1fr) 70px;column-gap:10px;row-gap:0;position:relative}
+.tlv>div{min-height:34px;display:flex;align-items:center}
+.tlv-d{grid-column:1;font-size:12px;color:var(--muted);white-space:nowrap}
+.tlv-dot{grid-column:2;justify-content:center;position:relative;z-index:1}
+.tlv-dot span{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 3px var(--paper)}
+.tlv-dot.role span{width:14px;height:14px}
+.tlv-e{grid-column:3;font-size:14px;line-height:1.35;padding:4px 0}
+.tlv-e.role{font-weight:600}
+.tlv .tlv-axis{grid-column:2;justify-self:center;width:2px;background:var(--line);margin:17px 0;min-height:0;transform-origin:50% 0}
+.tlv .tlv-cust{grid-column:4;flex-direction:column;align-items:center;justify-content:stretch;padding:4px 0 0}
+.tlv-n{font-size:12px;color:var(--muted);white-space:nowrap;line-height:1.2;padding:2px 0}
+.tlv-bar{flex:1;width:12px;border-radius:4px;margin:4px 0;transform-origin:50% 0}
+.tlv-fig figcaption{font-size:12px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tlv-replay{font:inherit;font-size:12px;color:var(--gold);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:30px;cursor:pointer}
+.tlv-replay:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (pointer:coarse){.tlv-replay{min-height:44px;padding:0 16px}}
+@media (max-width:560px){.tlv-fig{padding:14px 12px 10px}.tlv{grid-template-columns:62px 18px minmax(0,1fr) 58px;column-gap:6px}.tlv-e{font-size:13px}}
+@media (prefers-reduced-motion:no-preference){
+.tlv.armed .tlv-ev,.tlv.armed .tlv-fade{opacity:0}
+.tlv.armed .tlv-e{transform:translateX(-8px)}
+.tlv.armed .tlv-axis,.tlv.armed .tlv-bar{transform:scaleY(0)}
+.tlv.play .tlv-ev{opacity:1;transform:none;transition:opacity .45s ease-out,transform .45s ease-out;transition-delay:calc(var(--i)*220ms)}
+.tlv.play .tlv-axis{transform:scaleY(1);transition:transform 3.5s linear}
+.tlv.play .tlv-bar{transform:scaleY(1);transition:transform 2.9s ease-in-out .44s}
+.tlv.play .tlv-fade{opacity:1;transition:opacity .5s ease-out .44s}
+}
+@media print{.tlv-replay{display:none}.tlv .tlv-ev,.tlv .tlv-fade{opacity:1!important;transform:none!important}.tlv .tlv-axis,.tlv .tlv-bar{transform:none!important}}
 </style>
 </head>
 <body id="top">
@@ -483,6 +517,16 @@ The ad says it directly: "marketing spend, patient retention and clinical operat
 
 </details>
 <details class="fold" open><summary><h3>3. Chronological Timeline</h3><span class="fold-sum">2017 to Nov 2026, with the customer growth range row</span></summary>
+<figure class="tlv-fig" aria-label="Animated timeline of Mosh and Moshy, 2017 to Nov 2026. Customers to date rose from about 30,000 in Jul 2021 to 200,000+ in Nov 2026.">
+<div class="tlv-legend"><span><i class="k co"></i>Company move</span><span><i class="k sh"></i>Shock or rival</span><span><i class="k role"></i>This role</span><span><i class="k bar"></i>Customers to date</span></div>
+<div class="tlv" id="tlv">
+<div class="tlv-axis" style="grid-row:1 / 17"></div>
+<div class="tlv-d tlv-ev" style="grid-row:1;--i:0">2017</div><div class="tlv-dot tlv-ev co" style="grid-row:1;--i:0"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:1;--i:0">Founded in Bondi for men's hair loss</div><div class="tlv-d tlv-ev" style="grid-row:2;--i:1">Aug 2019</div><div class="tlv-dot tlv-ev co" style="grid-row:2;--i:1"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:2;--i:1">$1M seed round at a $4M valuation</div><div class="tlv-d tlv-ev" style="grid-row:3;--i:2">Jul 2021</div><div class="tlv-dot tlv-ev co" style="grid-row:3;--i:2"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:3;--i:2">$10M Series A; about 30,000 customers</div><div class="tlv-d tlv-ev" style="grid-row:4;--i:3">Dec 2021</div><div class="tlv-dot tlv-ev co" style="grid-row:4;--i:3"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:4;--i:3">27,000 subscribers, $17M ARR</div><div class="tlv-d tlv-ev" style="grid-row:5;--i:4">Jan 2022</div><div class="tlv-dot tlv-ev co" style="grid-row:5;--i:4"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:5;--i:4">$25M raised; last funding round found</div><div class="tlv-d tlv-ev" style="grid-row:6;--i:5">Mar 2023</div><div class="tlv-dot tlv-ev co" style="grid-row:6;--i:5"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:6;--i:5">Weight loss added</div><div class="tlv-d tlv-ev" style="grid-row:7;--i:6">2023</div><div class="tlv-dot tlv-ev co" style="grid-row:7;--i:6"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:7;--i:6">Moshy launched</div><div class="tlv-d tlv-ev" style="grid-row:8;--i:7">Aug 2023</div><div class="tlv-dot tlv-ev co" style="grid-row:8;--i:7"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:8;--i:7">The Healthy Mummy bought for A$588,540</div><div class="tlv-d tlv-ev" style="grid-row:9;--i:8">Sep 2023</div><div class="tlv-dot tlv-ev sh" style="grid-row:9;--i:8"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:9;--i:8">Medical Board telehealth guidelines take effect</div><div class="tlv-d tlv-ev" style="grid-row:10;--i:9">Jul 2024</div><div class="tlv-dot tlv-ev sh" style="grid-row:10;--i:9"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:10;--i:9">TGA fines firms $319,260; Mosh not confirmed</div><div class="tlv-d tlv-ev" style="grid-row:11;--i:10">Oct 2024</div><div class="tlv-dot tlv-ev sh" style="grid-row:11;--i:10"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:11;--i:10">TGA bans newly compounded GLP-1s</div><div class="tlv-d tlv-ev" style="grid-row:12;--i:11">Dec 2025</div><div class="tlv-dot tlv-ev co" style="grid-row:12;--i:11"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:12;--i:11">Moshy NZ; 150,000+ Australian patients a year</div><div class="tlv-d tlv-ev" style="grid-row:13;--i:12">Feb 2026</div><div class="tlv-dot tlv-ev sh" style="grid-row:13;--i:12"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:13;--i:12">Hims &amp; Hers to buy Eucalyptus, up to US$1.15B</div><div class="tlv-d tlv-ev" style="grid-row:14;--i:13">Mar 2026</div><div class="tlv-dot tlv-ev co" style="grid-row:14;--i:13"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:14;--i:13">Telehealth standards; Mosh in the consortium</div><div class="tlv-d tlv-ev" style="grid-row:15;--i:14">May 2026</div><div class="tlv-dot tlv-ev co" style="grid-row:15;--i:14"><span></span></div><div class="tlv-e tlv-ev" style="grid-row:15;--i:14">In-house weight loss campaign</div><div class="tlv-d tlv-ev" style="grid-row:16;--i:15">Nov 2026</div><div class="tlv-dot tlv-ev role" style="grid-row:16;--i:15"><span></span></div><div class="tlv-e tlv-ev role" style="grid-row:16;--i:15">Data &amp; Analytics Manager advertised</div>
+<div class="tlv-cust" style="grid-row:3 / 17"><span class="tlv-n tlv-fade">~30,000</span><span class="tlv-bar"></span><span class="tlv-n tlv-fade" id="tlv-count">200,000+</span></div>
+</div>
+<figcaption>Key dated rows from the table below, all Observed Fact. <button type="button" class="tlv-replay" id="tlv-replay">Replay</button></figcaption>
+</figure>
+
 <div class="tablewrap"><table class="stack timeline">
 <thead><tr><th>Year / Date</th><th>Event</th><th>Evidence</th><th>Why it mattered</th></tr></thead><tbody>
 <tr><td data-label="Year / Date">2017</td><td data-label="Event">Founded in Bondi for men's hair loss</td><td data-label="Evidence"><span class="badge fact">Observed Fact</span></td><td data-label="Why it mattered">Subscription model from day one: retention is the business</td></tr>
@@ -768,6 +812,18 @@ The ad says it directly: "marketing spend, patient retention and clinical operat
 <script>
 (function(){try{if(window.matchMedia('(max-width:767px)').matches){document.querySelectorAll('details.fold').forEach(function(d){d.removeAttribute('open')})}
 window.addEventListener('beforeprint',function(){document.querySelectorAll('details.fold').forEach(function(d){d.setAttribute('open','')})})}catch(e){}})();
+</script>
+<script>
+(function(){try{var tl=document.getElementById('tlv'),cnt=document.getElementById('tlv-count'),btn=document.getElementById('tlv-replay');if(!tl)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){btn.style.display='none';return;}
+var raf;function countUp(){cancelAnimationFrame(raf);var t0=null,dur=2900,delay=440;function step(ts){if(t0===null)t0=ts;var e=ts-t0-delay;var p=Math.max(0,Math.min(1,e/dur));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cnt.textContent=p>=1?'200,000+':(Math.round((30000+p*170000)/1000)*1000).toLocaleString('en-AU');if(e<dur)raf=requestAnimationFrame(step);}raf=requestAnimationFrame(step);}
+function play(){tl.classList.remove('play');tl.classList.add('armed');void tl.offsetHeight;requestAnimationFrame(function(){requestAnimationFrame(function(){tl.classList.add('play');countUp();});});}
+btn.addEventListener('click',play);
+if(!('IntersectionObserver' in window))return;
+tl.classList.add('armed');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play();io.disconnect();}});},{threshold:0.3});io.observe(tl);
+window.addEventListener('beforeprint',function(){tl.classList.remove('armed');});
+}catch(e){}})();
 </script>
 </body>
 </html>
