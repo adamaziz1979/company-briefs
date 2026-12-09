@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Microsoft Fabric Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8fc;--card:#ffffff;--text:#121a24;--muted:#556273;--line:#dbe3ee;
+  --accent:#1f64c8;--accent-soft:#e8f0fb;--hero:#0c121a;--hero-text:#e8edf3;--hero-muted:#a9b6c7;
+  --c1:#1f64c8;--c2:#3b82e6;--c3:#0f3f80;--c4:#6aa3ec;--c5:#2a5ea8;--c6:#93bdf2;
+  --fact-bg:#e3f4ea;--fact:#11643a;--inf-bg:#e6effc;--inf:#174ea6;--hyp-bg:#fff1d6;--hyp:#7a4b00;--risk-bg:#fde5e3;--risk:#9b1c1c;
+  --code-bg:#0f1722;--code-text:#e3ebf6;
+  --ok:#11643a;--bad:#9b1c1c;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c121a;--card:#141c27;--text:#e8edf3;--muted:#94a1b2;--line:#243042;
+    --accent:#4f9dff;--accent-soft:#16263d;--hero:#070b10;--hero-text:#e8edf3;--hero-muted:#94a1b2;
+    --c1:#bcd9ff;--c2:#8ec0ff;--c3:#4f9dff;--c4:#2f7de0;--c5:#225fb0;--c6:#6aa8f0;
+    --fact-bg:#12301f;--fact:#8fe0b0;--inf-bg:#16263d;--inf:#a9ccff;--hyp-bg:#3a2a0b;--hyp:#ffd48a;--risk-bg:#3a1515;--risk:#ffb3ad;
+    --code-bg:#070b10;--code-text:#e3ebf6;--ok:#8fe0b0;--bad:#ffb3ad;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c121a;--card:#141c27;--text:#e8edf3;--muted:#94a1b2;--line:#243042;
+  --accent:#4f9dff;--accent-soft:#16263d;--hero:#070b10;--hero-text:#e8edf3;--hero-muted:#94a1b2;
+  --c1:#bcd9ff;--c2:#8ec0ff;--c3:#4f9dff;--c4:#2f7de0;--c5:#225fb0;--c6:#6aa8f0;
+  --fact-bg:#12301f;--fact:#8fe0b0;--inf-bg:#16263d;--inf:#a9ccff;--hyp-bg:#3a2a0b;--hyp:#ffd48a;--risk-bg:#3a1515;--risk:#ffb3ad;
+  --code-bg:#070b10;--code-text:#e3ebf6;--ok:#8fe0b0;--bad:#ffb3ad;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Lexend,Aptos,Arial,sans-serif;font-weight:400;line-height:1.6;font-size:1rem}
+button,input,select{font-family:inherit}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* Hero */
+header.hero{background:var(--hero);color:var(--hero-text);padding:40px 0 32px;padding-top:max(40px,env(safe-area-inset-top))}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:600;color:var(--hero-muted);margin:0 0 8px}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.sub{font-size:1.05rem;color:var(--hero-text);max-width:62ch;margin:0 0 16px;font-weight:300}
+.meta{font-size:.85rem;color:var(--hero-muted);margin:0}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.theme-btn{flex:none;min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;border:1px solid #3a4a60;background:transparent;color:var(--hero-text);font-size:.85rem;cursor:pointer}
+.summary-panel{margin-top:22px;background:#141c27;border:1px solid #243042;border-left:4px solid #4f9dff;border-radius:12px;padding:16px 20px;max-width:900px}
+.summary-panel strong.lbl{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:#94a1b2;margin-bottom:6px;font-weight:600}
+.summary-panel p{margin:0;color:#e8edf3}
+.hl{color:#8ec0ff;font-weight:600}
+/* Nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+nav.toc details>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:.9rem}
+nav.toc details>summary::-webkit-details-marker{display:none}
+nav.toc details>summary::after{content:"\25BE";margin-left:8px;color:var(--muted)}
+nav.toc details[open]>summary::after{content:"\25B4"}
+nav.toc ul{list-style:none;margin:0;padding:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--accent-soft);color:var(--text);text-decoration:none;font-size:.85rem}
+nav.toc a:hover{background:var(--accent);color:#fff}
+@media (pointer:coarse){nav.toc a{min-height:44px}}
+/* Sections */
+main{padding:24px 0 60px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 22px;scroll-margin-top:70px}
+details.sec>summary{list-style:none;cursor:pointer;padding:18px 22px;display:block;min-height:44px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{display:inline;font-size:1.3rem;font-weight:700;margin:0;letter-spacing:-.01em}
+details.sec>summary .num{display:inline-block;min-width:2em;color:var(--accent);font-weight:700}
+details.sec>summary .one{display:block;color:var(--muted);font-size:.9rem;margin-top:4px;font-weight:300}
+details.sec>summary .chev{float:right;color:var(--muted);transition:transform .2s}
+details.sec[open]>summary .chev{transform:rotate(180deg)}
+.body{padding:0 22px 22px}
+h3{font-size:1.05rem;font-weight:700;margin:22px 0 8px}
+p,li{max-width:78ch}
+ul.tight{margin:6px 0 10px;padding-left:20px}
+ul.tight li{margin:4px 0}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.box h3{margin-top:0}
+.box.ask{border-left:4px solid var(--c2)}
+.box.risk{border-left:4px solid var(--risk)}
+.box.link{border-left:4px solid var(--fact)}
+.box.what{border-left:4px solid var(--c3)}
+.callout{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0}
+.qbox{border:2px solid var(--accent);border-radius:12px;padding:16px 18px;font-weight:600;margin:14px 0}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.b-fact{background:var(--fact-bg);color:var(--fact)}
+.b-inf{background:var(--inf-bg);color:var(--inf)}
+.b-hyp{background:var(--hyp-bg);color:var(--hyp)}
+.b-risk{background:var(--risk-bg);color:var(--risk)}
+.refs{margin-top:16px;font-size:.78rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.refs a{color:var(--muted);text-decoration-thickness:1px}
+.refs .sep{opacity:.5;margin:0 4px}
+.top{display:block;text-align:right;font-size:.8rem;margin-top:10px}
+.top a{color:var(--muted)}
+/* Flow diagram */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 6px;position:relative}
+.col{border-radius:12px;padding:12px;background:var(--bg);border:1px solid var(--line);position:relative}
+.col h4{margin:0 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.chip{display:block;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:.82rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c3)}
+.chip b{font-weight:600}
+.col.onelake{background:var(--accent-soft);border-color:var(--accent)}
+.col:not(:last-child)::after{content:"\2192";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-size:1.1rem;z-index:2}
+.band{margin-top:10px;border-radius:10px;padding:10px 14px;font-size:.85rem;border:1px dashed var(--line);background:var(--bg)}
+.band b{color:var(--accent)}
+/* Mapping table, wraps, cards on phone */
+table.map{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}
+table.map th,table.map td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left;word-wrap:break-word}
+table.map th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+table.map td:first-child{font-weight:600}
+table.map col.c1{width:20%}table.map col.c2{width:22%}table.map col.c3{width:29%}table.map col.c4{width:29%}
+/* Code */
+pre{background:var(--code-bg);color:var(--code-text);border-radius:10px;padding:14px 16px;font-size:.82rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+code{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.9em}
+/* Glossary */
+dl.gloss{display:grid;grid-template-columns:220px 1fr;gap:8px 18px;margin:0}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--text)}
+/* RAID */
+.raid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.raid .box h3{font-size:.95rem}
+/* Plan */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps .box h3{font-size:.95rem;color:var(--accent)}
+/* Phrases */
+.say{border-left:4px solid var(--accent);padding:10px 14px;margin:10px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.say q{font-weight:600}
+.say .src{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+/* Quiz */
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+fieldset.q legend{font-weight:600;padding:0 6px;max-width:100%}
+.opt{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--accent-soft)}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.opt span{font-size:1rem}
+.fb{display:none;margin-top:8px;font-size:.9rem;padding:8px 12px;border-radius:8px}
+.fb.show{display:block}
+.fb.ok{background:var(--fact-bg);color:var(--fact)}
+.fb.no{background:var(--risk-bg);color:var(--risk)}
+.qbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+.btn.sec2{background:transparent;color:var(--accent)}
+#score{font-weight:700;font-size:1.05rem}
+footer{color:var(--muted);font-size:.8rem;padding:0 0 40px}
+footer p{max-width:none}
+/* Layout: tablet and phone */
+@media (max-width:1000px){
+  .flow{grid-template-columns:1fr 1fr}
+  .col:not(:last-child)::after{display:none}
+  .raid,.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  .wrap{padding:0 14px}
+  .grid2,.grid4,.raid,.steps,.flow{grid-template-columns:1fr}
+  .col:not(:last-child)::after{display:block;content:"\2193";right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%)}
+  .flow{gap:18px}
+  details.sec>summary{padding:16px}
+  .body{padding:0 16px 18px}
+  table.map,table.map tbody,table.map tr,table.map td{display:block;width:100%}
+  table.map thead,table.map colgroup{display:none}
+  table.map tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 4px;background:var(--bg)}
+  table.map td{border:0;padding:4px 10px}
+  table.map td::before{content:attr(data-l);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:8px}
+  .toprow{flex-direction:column-reverse}
+  .top{display:none}
+}
+@media print{
+  nav.toc,.theme-btn,.qbtns,.top{display:none}
+  details.sec{break-inside:auto}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="toprow">
+   <div>
+    <p class="eyebrow">Interview learning guide &bull; Sydney, Australia</p>
+    <h1>Microsoft Fabric: an introduction for the Transgrid Data &amp; AI Delivery Manager role</h1>
+   </div>
+   <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">Theme: auto</button>
+  </div>
+  <p class="sub">ETL pipelines, transformations, data modelling, AI agents and what else you need to deliver, each mapped to work you have already done at Cisco.</p>
+  <p class="meta">Prepared 9 Dec 2026 &bull; Version 1 &bull; For Adam Aziz &bull; Lens: delivery manager, not engineer &bull; Evidence labels: <span class="badge b-fact">Observed Fact</span> <span class="badge b-inf">Strong Inference</span> <span class="badge b-hyp">Working Hypothesis</span></p>
+  <div class="summary-panel">
+   <strong class="lbl">Summary</strong>
+   <p>Fabric is <span class="hl">Snowflake + dbt + Power BI + real-time alerting + AI agents in one SaaS product</span>, sitting on <span class="hl">one lake (OneLake)</span> and paid for as <span class="hl">one shared capacity</span>. You have delivered every one of these patterns on a different stack. Your job at Transgrid is to land them on time, under control and with value the regulator will accept.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+ <div class="wrap">
+  <details id="tocDetails">
+   <summary>On this page</summary>
+   <ul>
+    <li><a href="#why">Why it matters</a></li>
+    <li><a href="#picture">Fabric in one picture</a></li>
+    <li><a href="#stack">Your stack, translated</a></li>
+    <li><a href="#etl">ETL pipelines</a></li>
+    <li><a href="#transform">Transformations</a></li>
+    <li><a href="#model">Data modelling</a></li>
+    <li><a href="#agents">AI agents</a></li>
+    <li><a href="#deliver">Delivering at Transgrid</a></li>
+    <li><a href="#plan">Learning plan</a></li>
+    <li><a href="#phrases">Interview phrases</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#sources">Sources</a></li>
+   </ul>
+  </details>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 WHY -->
+<details class="sec" id="why" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">1</span><h2>Why it matters: what Transgrid and AUB are building</h2><span class="one">Fabric is named in the Transgrid brief; AUB runs Copilot and 43 agents on a data platform still being built.</span></summary>
+ <div class="body">
+  <div class="grid2">
+   <div class="box what">
+    <h3>Transgrid (Marlin briefing, 9 Dec 2026)</h3>
+    <p><span class="badge b-fact">Observed Fact</span> Initiatives the role will deliver across:</p>
+    <ul class="tight">
+     <li>Modern enterprise data platforms, including Microsoft Fabric</li>
+     <li>Cloud platforms and landing zones</li>
+     <li>Data engineering, integration and analytics capabilities</li>
+     <li>Enterprise AI and generative AI enablement; business-facing AI use cases</li>
+     <li>Data governance and responsible AI considerations</li>
+    </ul>
+    <p><span class="badge b-fact">Observed Fact</span> The role "does not require hands-on engineering", but needs enough technical understanding to engage specialists and challenge assumptions.</p>
+    <p><span class="badge b-fact">Observed Fact</span> Related hires: Data and AI Delivery Manager (Nov 2025, Azure and Fabric, agentic AI platform), Technical Lead - Azure (Mar 2026), AI Governance Analyst (Aug 2026, registry of agentic AI use cases).</p>
+   </div>
+   <div class="box what">
+    <h3>AUB Group (AI Delivery Lead brief)</h3>
+    <p><span class="badge b-fact">Observed Fact</span> FY26 results deck scorecard: 92% Copilot utilisation, 43 active AI agents, 40+ solutions in pipeline, 710 hours released in 30 days.</p>
+    <p><span class="badge b-fact">Observed Fact</span> "Nexus, the AUB Data Platform, is building unified, AI-ready data across AU, UK and NZ."</p>
+    <p><span class="badge b-hyp">Working Hypothesis</span> Nexus may sit on Fabric, given the Microsoft 365 Copilot standard. Not confirmed: ask.</p>
+    <p><span class="badge b-inf">Strong Inference</span> The same skills transfer: AI-ready data, governed agents, and moving the scorecard from hours to dollars.</p>
+   </div>
+  </div>
+  <h3>The business problem you are hired to solve</h3>
+  <div class="qbox">How does Transgrid land its Azure and Fabric data platform and first agentic AI use cases on time and under control, at a point when the regulator is cutting its spending cases, so the investment shows value it can defend?</div>
+  <p class="small muted">From the Transgrid interview brief (Bree, 8 Dec 2026). Context: AER cut the OT contingent project from $163.5m to $64.1m (Nov 2026); the 2028 to 2033 revenue proposal (RP4) is due Jan 2027.</p>
+  <div class="refs"><strong>References:</strong> Marlin briefing document (9 Dec 2026) <span class="sep">|</span> Transgrid research notes (8 Dec 2026) <span class="sep">|</span> AUB Group interview brief (5 Nov 2026) <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.aer.gov.au/system/files/2026-11/AER%20-%20Determination%20-%20Transgrid%20System%20Security%20Roadmap%20Operational%20Technology%20Contingent%20Project%20-%20November%202026.pdf" title="AER Determination, Transgrid System Security Roadmap OT Contingent Project, Nov 2026">AER: OT project cut</a></div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 2 PICTURE -->
+<details class="sec" id="picture" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">2</span><h2>Fabric in one picture</h2><span class="one">Sources flow in, land once in OneLake, get shaped into a model, then feed reports, alerts and agents.</span></summary>
+ <div class="body">
+  <div class="flow" role="list" aria-label="Fabric data flow from sources to use">
+   <div class="col" role="listitem"><h4>1. Sources</h4>
+    <span class="chip"><b>Business apps</b> SAP, Workday, Maximo</span>
+    <span class="chip"><b>Databases</b> SQL, Snowflake</span>
+    <span class="chip"><b>APIs and files</b> REST, SharePoint, CSV</span>
+    <span class="chip"><b>Streams</b> sensors, SCADA, IoT</span>
+   </div>
+   <div class="col" role="listitem"><h4>2. Ingest</h4>
+    <span class="chip"><b>Mirroring</b> live copy of a database</span>
+    <span class="chip"><b>Shortcuts</b> read in place, no copy</span>
+    <span class="chip"><b>Copy job / pipelines</b> scheduled loads</span>
+    <span class="chip"><b>Eventstream</b> real-time events</span>
+   </div>
+   <div class="col onelake" role="listitem"><h4>3. OneLake (store)</h4>
+    <span class="chip"><b>Bronze</b> raw, as landed</span>
+    <span class="chip"><b>Silver</b> cleaned, joined</span>
+    <span class="chip"><b>Gold</b> business-ready star schema</span>
+    <span class="chip"><b>Eventhouse</b> time-series, KQL</span>
+   </div>
+   <div class="col" role="listitem"><h4>4. Shape and serve</h4>
+    <span class="chip"><b>Lakehouse</b> Spark, notebooks</span>
+    <span class="chip"><b>Warehouse</b> T-SQL, dbt</span>
+    <span class="chip"><b>Semantic model</b> Direct Lake</span>
+    <span class="chip"><b>Ontology</b> business entities (preview)</span>
+   </div>
+   <div class="col" role="listitem"><h4>5. Use</h4>
+    <span class="chip"><b>Power BI</b> reports, dashboards</span>
+    <span class="chip"><b>Data agent</b> questions in plain English</span>
+    <span class="chip"><b>Copilot Studio / M365 Copilot</b> agents at work</span>
+    <span class="chip"><b>Activator</b> alerts and actions</span>
+   </div>
+  </div>
+  <div class="band"><b>Across everything: governance.</b> Microsoft Purview catalogue and lineage, sensitivity labels, domains by business area, Entra ID groups for workspace access.</div>
+  <div class="band"><b>Underneath everything: capacity.</b> One Azure F-SKU capacity (measured in capacity units, CU) pays for every workload. Overuse slows everyone down.</div>
+  <div class="callout"><strong>The one idea to remember:</strong> in Fabric, every engine reads the same Delta tables in OneLake. Your Snowflake world copied data between layers and tools; Fabric tries to store it once and point engines at it.</div>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview" title="OneLake, the OneDrive for data, Microsoft Learn">Learn: OneLake overview</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture" title="Implement medallion lakehouse architecture in Fabric, Microsoft Learn">Learn: medallion architecture</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/get-data" title="Data ingestion options in Microsoft Fabric, Microsoft Learn">Learn: ingestion options</a></div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 3 STACK -->
+<details class="sec" id="stack" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">3</span><h2>Your stack, translated into Fabric</h2><span class="one">Twelve things you ran at Cisco and what they are called in Fabric. Use this as your interview bridge.</span></summary>
+ <div class="body">
+  <table class="map">
+   <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+   <thead><tr><th>What you ran at Cisco</th><th>Fabric equivalent</th><th>What stays the same</th><th>What is different</th></tr></thead>
+   <tbody>
+    <tr><td data-l="At Cisco">Snowflake warehouse (pre-processing and business-ready layers)</td><td data-l="In Fabric">Warehouse and Lakehouse on OneLake</td><td data-l="Same">SQL, layered design, compute separate from storage</td><td data-l="Different">Open Delta format; one capacity bill, not per-warehouse credits</td></tr>
+    <tr><td data-l="At Cisco">Snowflake shares; Snowflake Tasks to S3</td><td data-l="In Fabric">OneLake shortcuts; mirroring (incl. from Snowflake)</td><td data-l="Same">Share data without building a pipeline</td><td data-l="Different">Shortcuts read in place; mirroring keeps a live copy, compute for the copy is free</td></tr>
+    <tr><td data-l="At Cisco">API ingestion from Workday, Graph, Jamf, Meraki (about 28 sources)</td><td data-l="In Fabric">Data Factory pipelines, copy job, notebooks</td><td data-l="Same">Scheduled loads, retries, credentials, failure alerts</td><td data-l="Different">Low-code connectors first; on-premises data gateway for sources inside the network</td></tr>
+    <tr><td data-l="At Cisco">CyberArk secrets</td><td data-l="In Fabric">Connections with Azure Key Vault and workspace identity</td><td data-l="Same">No secrets in code</td><td data-l="Different">Identity is Entra ID end to end</td></tr>
+    <tr><td data-l="At Cisco">Bitbucket CI/CD</td><td data-l="In Fabric">Git integration plus deployment pipelines (dev, test, prod)</td><td data-l="Same">Version control, peer review, promotion</td><td data-l="Different">Whole workspaces are versioned, including reports and pipelines</td></tr>
+    <tr><td data-l="At Cisco">dbt models you wrote and peer reviewed</td><td data-l="In Fabric">dbt job in Data Factory; T-SQL in Warehouse; materialised lake views</td><td data-l="Same">Modular SQL, tests, lineage</td><td data-l="Different">Several ways to do it; agree one standard early</td></tr>
+    <tr><td data-l="At Cisco">dbt Docs, Python checks, Confluence</td><td data-l="In Fabric">Purview catalogue and lineage, endorsement, data quality checks</td><td data-l="Same">Documented, trusted datasets</td><td data-l="Different">Lineage is drawn automatically across items</td></tr>
+    <tr><td data-l="At Cisco">Star schemas in Power BI and ThoughtSpot</td><td data-l="In Fabric">Gold tables plus a Direct Lake semantic model</td><td data-l="Same">Facts, dimensions, one version of the truth</td><td data-l="Different">Direct Lake reads Delta files without an import refresh</td></tr>
+    <tr><td data-l="At Cisco">Workspace Health 60% to 93%; 70+ dashboards</td><td data-l="In Fabric">Capacity Metrics app, workspace governance, domains</td><td data-l="Same">Usage, refresh reliability, clean-up</td><td data-l="Different">Capacity use (CU) is now the cost and performance signal</td></tr>
+    <tr><td data-l="At Cisco">GCP, BigQuery and Looker real-time BSOD alerts</td><td data-l="In Fabric">Real-Time Intelligence: Eventstream, Eventhouse, Activator</td><td data-l="Same">Spike detection, alert the right team</td><td data-l="Different">Built in, no second cloud; KQL instead of SQL for time-series</td></tr>
+    <tr><td data-l="At Cisco">Snowflake AISQL queries, cost controlled</td><td data-l="In Fabric">AI functions (classify, summarise, extract) in notebooks and Warehouse</td><td data-l="Same">LLM calls inside data work; watch the cost</td><td data-l="Different">Charged to the Fabric capacity; needs paid F2 or higher</td></tr>
+    <tr><td data-l="At Cisco">Global support AI Assistant; usage and unanswered-question monitoring</td><td data-l="In Fabric">Fabric data agent, published to Copilot Studio or Microsoft 365 Copilot</td><td data-l="Same">Grounded answers, gaps logged, adoption tracked</td><td data-l="Different">Grounded on governed tables and models; respects source permissions</td></tr>
+   </tbody>
+  </table>
+  <p class="small muted">Cisco items from Additional Evidence (8 and 9 Dec 2026), Master Resume and STAR Skills. You led the engineers on the pipeline work; you wrote SQL, dbt and Python yourself.</p>
+  <div class="refs"><strong>References:</strong> Additional Evidence (from Adam) <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/mirroring/snowflake" title="Microsoft Fabric mirrored databases from Snowflake, Microsoft Learn">Learn: Snowflake mirroring</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts" title="Unify data sources with OneLake shortcuts, Microsoft Learn">Learn: shortcuts</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview" title="Direct Lake overview, Microsoft Learn">Learn: Direct Lake</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-science/ai-functions/overview" title="AI functions: transform data at scale with AI, Microsoft Learn">Learn: AI functions</a></div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 4 ETL -->
+<details class="sec" id="etl" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">4</span><h2>ETL pipelines: getting data in</h2><span class="one">Four ways to ingest, one decision rule, and the questions that keep delivery on track.</span></summary>
+ <div class="body">
+  <div class="grid4">
+   <div class="box what"><h3>What it is</h3>
+    <ul class="tight">
+     <li><b>Mirroring:</b> continuous, near real-time copy of a whole database (SQL, Snowflake, Cosmos). Minimal setup.</li>
+     <li><b>Copy job:</b> scheduled or incremental copy, with more control than mirroring. Simplest choice for most sources.</li>
+     <li><b>Pipelines:</b> orchestration. Run copy activities, notebooks, dbt jobs and refreshes in order, with alerts.</li>
+     <li><b>Eventstream:</b> streaming events, for sensors and logs.</li>
+     <li><b>Shortcuts:</b> no copy at all; point at data in ADLS, S3 or another workspace.</li>
+    </ul>
+   </div>
+   <div class="box link"><h3>Your link</h3>
+    <ul class="tight">
+     <li>Led data engineers using APIs to ingest Workday and device management data into Snowflake.</li>
+     <li>Led job failure alerts and troubleshooting of Snowflake imports and Power BI refreshes.</li>
+     <li>Led the move from external Snowflake access to secure AWS S3 data sharing.</li>
+     <li>Same disciplines in Fabric: schedules, retries, alerts, secrets, ownership.</li>
+    </ul>
+   </div>
+   <div class="box ask"><h3>Questions to ask engineers</h3>
+    <ul class="tight">
+     <li>Which sources are mirrored, copied or shortcut, and why?</li>
+     <li>Which sources sit on-premises or in OT networks, and is the gateway sized and owned?</li>
+     <li>Full or incremental load? What is the agreed data freshness per source?</li>
+     <li>What happens when a load fails at 2am: who is alerted, and what is the restart path?</li>
+     <li>Is ingestion landing raw in bronze before any logic is applied?</li>
+    </ul>
+   </div>
+   <div class="box risk"><h3>Risks to log</h3>
+    <ul class="tight">
+     <li>Source system owners not engaged: access and API limits block sprints.</li>
+     <li>dbt runs that drop and recreate mirrored Snowflake tables force a full reseed each time.</li>
+     <li>Gateway as a single point of failure for on-premises data.</li>
+     <li>Big initial loads eating capacity during business hours.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout"><strong>Decision rule (Microsoft's guide, simplified):</strong> whole database kept in sync, choose mirroring. Scheduled raw ingestion with control, choose copy job. Multi-step workflow with dependencies, choose a pipeline. Live events, choose Eventstream. Data already in a lake, choose a shortcut.</div>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-factory/decision-guide-data-movement" title="Comparing Copy Job, Mirroring, Copy Activity and Eventstreams in Microsoft Fabric, Microsoft Learn">Learn: data movement decision guide</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/mirroring/overview" title="Mirroring in Microsoft Fabric, Microsoft Learn">Learn: mirroring overview</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/mirroring/snowflake-limitations" title="Limitations for Microsoft Fabric mirrored databases from Snowflake, Microsoft Learn">Learn: Snowflake mirroring limits</a> <span class="sep">|</span> Additional Evidence (1 and 8 Dec 2026)</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 5 TRANSFORM -->
+<details class="sec" id="transform" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">5</span><h2>Data transformations: bronze to gold</h2><span class="one">Four engines can do the same job. Your value is getting the team to pick one standard and test it.</span></summary>
+ <div class="body">
+  <div class="grid4">
+   <div class="box what"><h3>What it is</h3>
+    <ul class="tight">
+     <li><b>Warehouse (T-SQL):</b> closest to Snowflake. Best for SQL-skilled teams.</li>
+     <li><b>dbt job:</b> run dbt projects inside Data Factory, scheduled and monitored.</li>
+     <li><b>Notebooks (PySpark, Spark SQL):</b> big or messy data, Python logic, data science.</li>
+     <li><b>Materialised lake views:</b> declare the result in SQL; Fabric manages refresh and lineage.</li>
+     <li><b>Dataflows Gen2:</b> low-code Power Query for analysts and small volumes.</li>
+    </ul>
+   </div>
+   <div class="box link"><h3>Your link</h3>
+    <ul class="tight">
+     <li>Wrote and peer reviewed dbt SQL transformations and Snowflake views, with Git releases.</li>
+     <li>Python for anomaly detection and correlation analysis.</li>
+     <li>Snowflake and dbt modernisation: 42% volume cut, 517.2M stagnant rows removed, 200+ internal customers.</li>
+    </ul>
+   </div>
+   <div class="box ask"><h3>Questions to ask engineers</h3>
+    <ul class="tight">
+     <li>Where does business logic live: one layer, or scattered across reports?</li>
+     <li>What is our transformation standard: Warehouse, dbt or Spark? Who decided?</li>
+     <li>What tests run before data reaches gold (nulls, duplicates, row counts)?</li>
+     <li>Is every change peer reviewed and promoted through test?</li>
+    </ul>
+   </div>
+   <div class="box risk"><h3>Risks to log</h3>
+    <ul class="tight">
+     <li>Mixed tools with no standard: hard to support, slow to onboard.</li>
+     <li>Logic rebuilt in Power BI measures instead of gold tables.</li>
+     <li>Heavy Spark jobs during the day throttle report users.</li>
+     <li>No data owners signed off on definitions (you set these up at Cisco).</li>
+    </ul>
+   </div>
+  </div>
+  <h3>Two small examples, enough to read a pull request</h3>
+  <p class="small muted">Silver step in a notebook (PySpark): de-duplicate and tidy raw HR data.</p>
+<pre><code>df = spark.read.table("bronze_workday_employees")
+clean = (df.dropDuplicates(["employee_id"])
+           .filter("employee_id IS NOT NULL")
+           .withColumnRenamed("cost_ctr", "cost_centre"))
+clean.write.mode("overwrite").saveAsTable("silver_employees")</code></pre>
+  <p class="small muted">Gold step in the Warehouse (T-SQL): a daily fact table joined to a dimension. Example names only.</p>
+<pre><code>CREATE TABLE gold.fact_outage_daily AS
+SELECT s.substation_key,
+       CAST(e.event_start AS date) AS event_date,
+       SUM(DATEDIFF(minute, e.event_start, e.event_end)) AS outage_minutes
+FROM silver.outage_events AS e
+JOIN gold.dim_substation AS s ON s.substation_id = e.substation_id
+GROUP BY s.substation_key, CAST(e.event_start AS date);</code></pre>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-lakehouse-warehouse" title="Choose between Warehouse and Lakehouse, Microsoft Learn">Learn: Lakehouse or Warehouse</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view" title="Materialised lake views overview, Microsoft Learn">Learn: materialised lake views</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new" title="What's new in Microsoft Fabric, Microsoft Learn">Learn: What's new (dbt job)</a> <span class="sep">|</span> Additional Evidence (1 and 9 Dec 2026) <span class="sep">|</span> Master Resume</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 6 MODEL -->
+<details class="sec" id="model" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">6</span><h2>Data modelling: one model, many uses</h2><span class="one">Star schema in gold, one Direct Lake semantic model on top, reused by reports and agents.</span></summary>
+ <div class="body">
+  <div class="grid4">
+   <div class="box what"><h3>What it is</h3>
+    <ul class="tight">
+     <li><b>Lakehouse vs Warehouse:</b> both store Delta tables in OneLake. Lakehouse suits Spark; Warehouse suits T-SQL and multi-table transactions.</li>
+     <li><b>Semantic model:</b> the Power BI model (tables, relationships, measures, security).</li>
+     <li><b>Storage modes:</b> Import (fast, needs refresh), DirectQuery (live, slower), Direct Lake (reads Delta directly, near Import speed).</li>
+     <li><b>Row-level security:</b> who sees which rows, set once in the model.</li>
+    </ul>
+   </div>
+   <div class="box link"><h3>Your link</h3>
+    <ul class="tight">
+     <li>Wrote star schema models in Power BI and ThoughtSpot.</li>
+     <li>Designed business-ready views in Snowflake SQL.</li>
+     <li>ThoughtSpot on 50 million rows; self-service adoption up 326% (46 to 196 weekly users).</li>
+     <li>Set up business data owners and stewards.</li>
+    </ul>
+   </div>
+   <div class="box ask"><h3>Questions to ask engineers</h3>
+    <ul class="tight">
+     <li>Do we have one certified semantic model per domain, or one per report?</li>
+     <li>Which models use Direct Lake, and what happens when they fall back to DirectQuery?</li>
+     <li>Who owns each measure definition, and where is it documented?</li>
+     <li>How is security applied: workspace roles, row-level security, or both?</li>
+    </ul>
+   </div>
+   <div class="box risk"><h3>Risks to log</h3>
+    <ul class="tight">
+     <li>Report sprawl: many models, conflicting numbers in steering packs.</li>
+     <li>Direct Lake fallback slows reports without anyone noticing.</li>
+     <li>Agents grounded on uncertified models give confident wrong answers.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout"><strong>Why the model matters more now:</strong> the same semantic model powers Power BI, Copilot and Fabric data agents. A clean, certified model is the foundation for trustworthy AI answers, not only for reports.</div>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview" title="Direct Lake overview, Microsoft Learn">Learn: Direct Lake</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-lakehouse-warehouse" title="Choose between Warehouse and Lakehouse, Microsoft Learn">Learn: Lakehouse or Warehouse</a> <span class="sep">|</span> Additional Evidence (1 and 3 Dec 2026) <span class="sep">|</span> Master Resume</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 7 AGENTS -->
+<details class="sec" id="agents" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">7</span><h2>AI agents: creation and deployment</h2><span class="one">Build a data agent on governed data, test it, publish it where people work, then watch use and cost.</span></summary>
+ <div class="body">
+  <h3>The four AI layers, from simplest to most custom</h3>
+  <ul class="tight">
+   <li><b>Copilot in Fabric:</b> helps engineers and analysts write SQL, notebooks, pipelines and reports.</li>
+   <li><b>AI functions:</b> LLM steps inside data work, such as classifying free-text fault notes.</li>
+   <li><b>Fabric data agent:</b> a question-and-answer agent grounded on Lakehouse, Warehouse, semantic model, Eventhouse or ontology data.</li>
+   <li><b>Copilot Studio and Microsoft 365 Copilot:</b> where business users meet the agent. A data agent becomes a tool inside a wider agent.</li>
+  </ul>
+  <h3>Lifecycle of a data agent</h3>
+  <div class="steps">
+   <div class="box"><h3>1. Create</h3><p class="small">Pick up to a handful of governed sources. Write agent instructions, data source notes and example questions with correct queries.</p></div>
+   <div class="box"><h3>2. Test</h3><p class="small">Run a fixed question set with known answers. Check the generated SQL, DAX or KQL. Log unanswered questions.</p></div>
+   <div class="box"><h3>3. Publish</h3><p class="small">Publish the agent, then add it to Copilot Studio as a tool or surface it in Microsoft 365 Copilot. Source permissions still apply.</p></div>
+   <div class="box"><h3>4. Run</h3><p class="small">Track users, questions, answer rate, capacity cost and business outcome. Review against the AI use case registry.</p></div>
+  </div>
+  <div class="grid4" style="margin-top:16px">
+   <div class="box link"><h3>Your link</h3>
+    <ul class="tight">
+     <li>Delivered and maintained Cisco's global support AI Assistant: 4 days to near-instant answers.</li>
+     <li>Set up user and token usage reporting; flagged unanswered questions as knowledge gaps.</li>
+     <li>Cut AI token waste by 40%.</li>
+     <li>Independent work: five-agent Claude Code workflow with approval gates.</li>
+    </ul>
+   </div>
+   <div class="box ask"><h3>Questions to ask engineers</h3>
+    <ul class="tight">
+     <li>Which certified model or tables is each agent grounded on?</li>
+     <li>What is the test set, and what answer accuracy is the go-live bar?</li>
+     <li>Who can publish an agent, and is it in the AI governance registry first?</li>
+     <li>How much capacity does each agent use, and who pays?</li>
+    </ul>
+   </div>
+   <div class="box risk"><h3>Risks to log</h3>
+    <ul class="tight">
+     <li>Answers leaving the Fabric compliance boundary once consumed through Copilot Studio.</li>
+     <li>Licensing gaps: users need the right Copilot or Microsoft 365 licence; capacity must be paid F2 or higher.</li>
+     <li>Agent sprawl without owners, the AUB "43 agents" question.</li>
+     <li>Preview features in production scope.</li>
+    </ul>
+   </div>
+   <div class="box what"><h3>Status check</h3>
+    <ul class="tight">
+     <li><span class="badge b-fact">Observed Fact</span> Microsoft lists the data agent to Copilot Studio integration as generally available (Aug 2026).</li>
+     <li><span class="badge b-fact">Observed Fact</span> Ontology in Fabric IQ is still listed as preview.</li>
+     <li>Check What's New before quoting any status in interview.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="small muted">Example AI function in a notebook (pandas): classify free-text fault notes into three labels.</p>
+<pre><code>df["category"] = df["fault_note"].ai.classify("vegetation", "equipment", "weather")</code></pre>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent" title="Fabric data agent creation, Microsoft Learn">Learn: data agent</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio-tool" title="Consume a Fabric data agent as a tool in Microsoft Copilot Studio, Microsoft Learn">Learn: agent in Copilot Studio</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview" title="Overview of Copilot in Fabric, Microsoft Learn">Learn: Copilot in Fabric</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot" title="Copilot and agent admin settings, Microsoft Learn">Learn: Copilot admin settings</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new" title="What's new in Microsoft Fabric, Microsoft Learn">Learn: What's new</a> <span class="sep">|</span> Additional Evidence (8 and 9 Dec 2026) <span class="sep">|</span> Master Resume</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 8 DELIVER -->
+<details class="sec" id="deliver" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">8</span><h2>Delivering at Transgrid: what else you need to know</h2><span class="one">Capacity, landing zones, governance, OT data, releases, a starter RAID log and how to show value to the regulator.</span></summary>
+ <div class="body">
+  <h3>Capacity and cost</h3>
+  <ul class="tight">
+   <li>Fabric is bought as an Azure F-SKU capacity (F2 up to F2048). All workloads share its capacity units (CU).</li>
+   <li>Short spikes are smoothed over time. Sustained overuse is throttled in stages: delays after 10 minutes of future use, interactive work rejected after 1 hour, everything rejected after 24 hours.</li>
+   <li>F-SKUs can be paused and resized. Agree who watches the Capacity Metrics app and who approves a size change.</li>
+   <li>Delivery move: separate capacities for production reporting and heavy engineering or AI work.</li>
+  </ul>
+  <h3>Azure landing zone (concept level, you do not need to build it)</h3>
+  <ul class="tight">
+   <li>The landing zone is the pre-built Azure foundation: subscriptions, networking, policies and identity. Fabric capacity is a resource inside it.</li>
+   <li>Network questions: private links, on-premises data gateway, managed private endpoints for Spark.</li>
+   <li>Identity: Entra ID groups for workspace roles. Never grant access person by person.</li>
+   <li>Region: keep data in Australia East or Southeast; check every AI feature's data processing location.</li>
+  </ul>
+  <h3>Governance and responsible AI</h3>
+  <ul class="tight">
+   <li><b>Domains:</b> group workspaces by business area (Network, Finance, Major Projects) with named owners.</li>
+   <li><b>Purview:</b> catalogue, lineage and sensitivity labels that follow data into reports and exports.</li>
+   <li><b>Endorsement:</b> mark datasets as Promoted or Certified so people and agents use the trusted ones.</li>
+   <li><span class="badge b-fact">Observed Fact</span> Transgrid hired an AI Governance Analyst (Aug 2026) for a registry of agentic AI use cases. Every agent you deliver goes through it.</li>
+   <li><span class="badge b-inf">Strong Inference</span> As a high-voltage network operator, Transgrid holds critical infrastructure obligations, so OT data access and security reviews add lead time.</li>
+  </ul>
+  <h3>OT and real-time grid data</h3>
+  <ul class="tight">
+   <li><span class="badge b-fact">Observed Fact</span> Transgrid issued a control room RFI including AI and machine learning (Dec 2024).</li>
+   <li><span class="badge b-hyp">Working Hypothesis</span> Sensor, SCADA or historian data may feed Eventstream and Eventhouse, with Activator alerts. Ask whether OT data is in scope.</li>
+   <li>Your link: real-time BSOD spike alerts on GCP, BigQuery and Looker, sent to the Windows team to act.</li>
+  </ul>
+  <h3>Environments and releases</h3>
+  <ul class="tight">
+   <li>Dev, test and prod workspaces, connected to Git, promoted with deployment pipelines.</li>
+   <li>Release cadence tied to the operating rhythm the brief wants embedded: planning, demo, release, review.</li>
+  </ul>
+  <h3>Starter RAID log</h3>
+  <div class="raid">
+   <div class="box risk"><h3>Risks</h3><ul class="tight"><li>Capacity throttling hits executive reports.</li><li>Preview features in scope.</li><li>OT security review delays ingestion.</li></ul></div>
+   <div class="box"><h3>Assumptions</h3><ul class="tight"><li>Landing zone and networking ready.</li><li>Licences in place for Copilot users.</li><li>Source owners available each sprint.</li></ul></div>
+   <div class="box"><h3>Issues</h3><ul class="tight"><li>Conflicting KPI definitions across teams.</li><li>Gateway capacity unknown.</li><li>No agreed transformation standard.</li></ul></div>
+   <div class="box ask"><h3>Dependencies</h3><ul class="tight"><li>Azure platform team (Technical Lead - Azure).</li><li>AI governance registry approval.</li><li>Cyber and OT security sign-off.</li></ul></div>
+  </div>
+  <h3>Showing value the regulator will accept</h3>
+  <ul class="tight">
+   <li>Baseline before go-live: cost per report or query, refresh success rate, hours spent on manual reporting.</li>
+   <li>Track after: CU cost per workload, adoption, hours released, decisions made faster.</li>
+   <li>Your proof: Workspace Health 60% to 93%; ThoughtSpot capacity case at 65% lower cost per million rows.</li>
+   <li><span class="badge b-hyp">Working Hypothesis</span> With RP4 due Jan 2027, platform spend needs evidence of value and control.</li>
+  </ul>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/enterprise/throttling" title="Understand capacity throttling and smoothing, Microsoft Learn">Learn: throttling</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/enterprise/licenses" title="Microsoft Fabric concepts and licences, Microsoft Learn">Learn: capacities and licences</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/governance/domains" title="Fabric domains, Microsoft Learn">Learn: domains</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric" title="Use Microsoft Purview to govern Microsoft Fabric, Microsoft Learn">Learn: Purview</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines" title="Introduction to deployment pipelines, Microsoft Learn">Learn: deployment pipelines</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/track-visualize-data" title="Track and visualise data in Microsoft Fabric (Real-Time Intelligence), Microsoft Learn">Learn: Real-Time Intelligence</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://www.transgrid.com.au/media-publications/news-articles/advancing-critical-technologies-to-operate-clean-energy-grid/" title="Advancing critical technologies to operate a clean energy grid, Transgrid, Dec 2024">Transgrid: control room RFI</a> <span class="sep">|</span> Transgrid research notes (8 Dec 2026)</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 9 PLAN -->
+<details class="sec" id="plan" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">9</span><h2>Learning plan: before the interview and the first 90 days</h2><span class="one">Short, practical steps. Enough to speak with confidence, never enough to overclaim.</span></summary>
+ <div class="body">
+  <div class="steps">
+   <div class="box"><h3>Before the interview</h3><ul class="tight"><li>Read this guide and take the quiz.</li><li>Skim Microsoft's Fabric "What's New" page.</li><li>Practise the interview phrases out loud.</li></ul></div>
+   <div class="box"><h3>Days 1 to 30</h3><ul class="tight"><li>Start a free Fabric trial: one Lakehouse, one pipeline, one Direct Lake report.</li><li>Map Transgrid's current workspaces, capacities and owners.</li><li>Stand up the RAID log and cadence.</li></ul></div>
+   <div class="box"><h3>Days 31 to 60</h3><ul class="tight"><li>Build a data agent on a sample model in the trial.</li><li>Agree the transformation standard and go-live bar for agents.</li><li>First steering pack with capacity and adoption measures.</li></ul></div>
+   <div class="box"><h3>Days 61 to 90</h3><ul class="tight"><li>Work through the DP-600 skills outline (analytics engineer).</li><li>Benefits baseline signed off for each initiative.</li><li>Lessons learned fed into delivery practice.</li></ul></div>
+  </div>
+  <div class="callout"><strong>Honest framing:</strong> say "familiar with Microsoft Fabric". Never say implemented or administered Fabric, and never claim Azure. Lead with the same patterns delivered on Snowflake, dbt and Power BI.</div>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial" title="Fabric trial capacity, Microsoft Learn">Learn: Fabric trial</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/" title="Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)">Learn: DP-600</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/" title="Microsoft Certified: Fabric Data Engineer Associate (DP-700)">Learn: DP-700</a> <span class="sep">|</span> Additional Evidence (3 Dec 2026)</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 10 PHRASES -->
+<details class="sec" id="phrases" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">10</span><h2>Interview phrases, each backed by evidence</h2><span class="one">Seven lines you can say, with the proof behind each.</span></summary>
+ <div class="body">
+  <div class="say"><q>I'm familiar with Microsoft Fabric. My platform depth is Snowflake, dbt and Power BI, and the patterns are the same: layered data, tested transformations, one trusted model.</q><span class="src">Additional Evidence, 3 Dec 2026; Master Resume</span></div>
+  <div class="say"><q>I led a Snowflake and dbt modernisation that cut warehouse volume by 42% and removed 517.2 million stagnant rows, which lowered compute costs.</q><span class="src">Master Resume; Additional Evidence, 4 Dec 2026</span></div>
+  <div class="say"><q>Capacity in Fabric is what workspace health was for me: I lifted Power BI workspace health from 60% to 93% by tracking usage and refresh reliability.</q><span class="src">STAR Skills; Additional Evidence, 23 Nov 2026</span></div>
+  <div class="say"><q>I led data engineers ingesting around 28 source systems through APIs, with job failure alerts and secrets management. That is the same delivery risk as Fabric pipelines.</q><span class="src">Additional Evidence, 1 and 8 Dec 2026</span></div>
+  <div class="say"><q>I delivered and maintained Cisco's global support AI Assistant, and set up usage and unanswered-question reporting. I'd bring that same go-live bar to Fabric data agents.</q><span class="src">Master Resume; Additional Evidence, 8 and 9 Dec 2026</span></div>
+  <div class="say"><q>I kept a RAID log at every quarterly PI Planning and prioritised with WSJF, so dependencies like the landing zone and governance sign-off are visible early.</q><span class="src">Additional Evidence, 4 Dec 2026; STAR Skills</span></div>
+  <div class="say"><q>I wouldn't challenge engineers on how to build it. I'd ask which source is mirrored or copied, what the test set is, and what it costs in capacity.</q><span class="src">Delivery lens from the Marlin briefing: "challenge assumptions constructively"</span></div>
+  <div class="refs"><strong>References:</strong> Master Resume <span class="sep">|</span> STAR Skills <span class="sep">|</span> Additional Evidence (from Adam) <span class="sep">|</span> Marlin briefing document (9 Dec 2026)</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 11 QUIZ -->
+<details class="sec" id="quiz" open>
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">11</span><h2>Quiz: check what stuck</h2><span class="one">Fourteen questions. Pick an answer for each, then check. Nothing is saved.</span></summary>
+ <div class="body">
+  <form id="quizForm" novalidate>
+   <div id="quizQs"><p class="muted">The quiz needs JavaScript. If you see this, the script did not load.</p></div>
+   <div class="qbtns">
+    <button class="btn" type="submit">Check answers</button>
+    <button class="btn sec2" type="button" id="quizReset">Reset</button>
+    <span id="score" role="status" aria-live="polite"></span>
+   </div>
+  </form>
+  <div class="refs"><strong>References:</strong> Inference from sections 2 to 9</div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 12 GLOSSARY -->
+<details class="sec" id="glossary">
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">12</span><h2>Glossary</h2><span class="one">Sixteen Fabric terms in one line each.</span></summary>
+ <div class="body">
+  <dl class="gloss">
+   <dt>OneLake</dt><dd>The single data lake for the whole organisation. Every Fabric item stores data here.</dd>
+   <dt>Workspace</dt><dd>A folder of Fabric items with shared access and one capacity.</dd>
+   <dt>Capacity (F-SKU)</dt><dd>The paid compute pool, sized F2 to F2048, shared by all workloads.</dd>
+   <dt>CU</dt><dd>Capacity unit. The measure of compute every operation uses.</dd>
+   <dt>Lakehouse</dt><dd>Files and Delta tables, worked on mainly with Spark and notebooks.</dd>
+   <dt>Warehouse</dt><dd>A T-SQL data warehouse on OneLake. Closest to Snowflake.</dd>
+   <dt>Delta</dt><dd>The open table format Fabric uses, so every engine reads the same data.</dd>
+   <dt>Shortcut</dt><dd>A pointer to data elsewhere, read in place without copying.</dd>
+   <dt>Mirroring</dt><dd>A continuous replica of an external database in OneLake.</dd>
+   <dt>Copy job</dt><dd>A simple scheduled or incremental data copy.</dd>
+   <dt>Pipeline</dt><dd>Orchestration of activities in order, with retries and alerts.</dd>
+   <dt>Semantic model</dt><dd>The Power BI model of tables, relationships, measures and security.</dd>
+   <dt>Direct Lake</dt><dd>A semantic model mode that reads Delta tables directly, without import refresh.</dd>
+   <dt>Eventhouse and KQL</dt><dd>Store and query language for real-time and time-series data.</dd>
+   <dt>Activator</dt><dd>Watches data and triggers alerts or actions when a rule is met.</dd>
+   <dt>Fabric data agent</dt><dd>A conversational agent grounded on governed Fabric data.</dd>
+  </dl>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview" title="OneLake overview, Microsoft Learn">Learn: OneLake</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/enterprise/licenses" title="Microsoft Fabric concepts and licences, Microsoft Learn">Learn: licences</a> <span class="sep">|</span> <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-activator/activator-introduction" title="What is Fabric Activator, Microsoft Learn">Learn: Activator</a></div>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+<!-- 13 SOURCES -->
+<details class="sec" id="sources">
+ <summary><span class="chev" aria-hidden="true">&#9662;</span><span class="num">13</span><h2>Sources</h2><span class="one">Everything this guide draws on, in one place.</span></summary>
+ <div class="body">
+  <h3>Your files</h3>
+  <ul class="tight small">
+   <li>Marlin Human Capital, Transgrid Briefing Document (word for word, 9 Dec 2026)</li>
+   <li>Transgrid Brief Research Notes and Interview Brief (Bree, 8 Dec 2026)</li>
+   <li>AUB Group Interview Brief (5 Nov 2026) and AI Delivery Lead job ad (4 Nov 2026)</li>
+   <li>Additional Evidence (from Adam), Master Resume, STAR Skills</li>
+  </ul>
+  <h3>Microsoft Learn (checked 9 Dec 2026)</h3>
+  <ul class="tight small">
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new">What's new in Microsoft Fabric</a>: feature status, GA and preview</li>
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview">OneLake overview</a> and <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts">shortcuts</a></li>
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-factory/decision-guide-data-movement">Data movement decision guide</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/mirroring/overview">mirroring</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/mirroring/snowflake">Snowflake mirroring</a></li>
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-lakehouse-warehouse">Lakehouse or Warehouse</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview">Direct Lake</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view">materialised lake views</a></li>
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent">Fabric data agent</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio-tool">data agent in Copilot Studio</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/data-science/ai-functions/overview">AI functions</a></li>
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/enterprise/throttling">Capacity throttling</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/enterprise/licenses">capacities and licences</a></li>
+   <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/governance/domains">Domains</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric">Purview</a>, <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines">deployment pipelines</a></li>
+  </ul>
+  <h3>Transgrid and regulator</h3>
+  <ul class="tight small">
+   <li><a target="_blank" rel="noopener" href="https://www.transgrid.com.au/media-publications/news-articles/advancing-critical-technologies-to-operate-clean-energy-grid/">Transgrid: control room technologies RFI (Dec 2024)</a></li>
+   <li><a target="_blank" rel="noopener" href="https://www.aer.gov.au/system/files/2026-11/AER%20-%20Determination%20-%20Transgrid%20System%20Security%20Roadmap%20Operational%20Technology%20Contingent%20Project%20-%20November%202026.pdf">AER: OT contingent project determination (Nov 2026)</a></li>
+   <li><a target="_blank" rel="noopener" href="https://www.transgrid.com.au/about-us/regulatory-framework/2028-2033-revenue-proposal/">Transgrid: 2028 to 2033 revenue proposal</a></li>
+  </ul>
+  <span class="top"><a href="#">Back to top</a></span>
+ </div>
+</details>
+
+</main>
+
+<footer class="wrap">
+ <p>Evidence labels: <b>Observed Fact</b> is stated in a cited source. <b>Strong Inference</b> follows closely from facts. <b>Working Hypothesis</b> is plausible and needs checking in the interview. Fabric features change monthly: check status on Microsoft Learn before quoting it. Prepared 9 Dec 2026, version 1, for Adam Aziz.</p>
+</footer>
+
+<script>
+(function(){
+  // Theme toggle: auto, light, dark
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var modes=['auto','light','dark'], key='fabric-guide-theme', mode='auto';
+  try{ mode=localStorage.getItem(key)||'auto'; }catch(e){}
+  function apply(m){
+    if(m==='auto'){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme',m); }
+    btn.textContent='Theme: '+m;
+  }
+  apply(mode);
+  btn.addEventListener('click',function(){
+    mode=modes[(modes.indexOf(mode)+1)%3]; apply(mode);
+    try{ localStorage.setItem(key,mode); }catch(e){}
+  });
+
+  // Layout: sections open on desktop, collapsed on phone; nav list open on desktop
+  var mq=window.matchMedia('(max-width: 767px)');
+  var secs=document.querySelectorAll('details.sec'), toc=document.getElementById('tocDetails');
+  var alwaysClosed={glossary:1,sources:1};
+  function layout(){
+    var phone=mq.matches;
+    toc.open=!phone;
+    secs.forEach(function(d){ d.open = phone ? false : !alwaysClosed[d.id]; });
+  }
+  layout();
+  if(mq.addEventListener){ mq.addEventListener('change',layout); } else if(mq.addListener){ mq.addListener(layout); }
+  // Phone: close the jump menu once the reader scrolls, so it never covers the page
+  var lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    if(mq.matches && toc.open && Math.abs(window.scrollY-lastY)>40){ toc.open=false; }
+    if(!toc.open){ lastY=window.scrollY; }
+  },{passive:true});
+
+  // Jump links: open the target section and close the menu on phone
+  document.querySelectorAll('nav.toc a, .top a').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var id=a.getAttribute('href').slice(1);
+      ev.preventDefault();
+      if(!id){ window.scrollTo(0,0); return; }
+      var t=document.getElementById(id);
+      if(t){ t.open=true; t.scrollIntoView(); if(mq.matches){ toc.open=false; } }
+    });
+  });
+
+  // Quiz
+  var Q=[
+   {q:'Where does all Fabric data live?',o:['In each workspace’s own SQL database','In OneLake, as Delta tables','In Azure Blob storage you manage yourself'],a:1,e:'OneLake is the one lake for the organisation; every engine reads the same Delta tables.'},
+   {q:'Transgrid wants a Snowflake database kept in sync in Fabric with minimal setup. Which option?',o:['Mirroring','Dataflows Gen2','Activator'],a:0,e:'Mirroring keeps a continuous replica of a whole database, including Snowflake.'},
+   {q:'Data already sits in an ADLS account and should be read without copying. Which option?',o:['Copy job','Shortcut','Eventstream'],a:1,e:'A shortcut points at data in place, so nothing is copied.'},
+   {q:'Engineers run a nightly dbt job that drops and recreates Snowflake tables that Fabric mirrors. What is the risk?',o:['None, mirroring ignores schema changes','Each recreate triggers a full reseed, so schedule it in a window or pause mirroring','Mirroring stops permanently'],a:1,e:'Microsoft warns that recurring drop and recreate triggers a reseed each time.'},
+   {q:'Which semantic model mode reads Delta tables directly without an import refresh?',o:['Import','DirectQuery','Direct Lake'],a:2,e:'Direct Lake reads OneLake Delta files directly at near Import speed.'},
+   {q:'In a medallion design, what belongs in gold?',o:['Raw data exactly as landed','Business-ready, modelled tables such as a star schema','Temporary test data'],a:1,e:'Bronze is raw, silver is cleaned, gold is business-ready.'},
+   {q:'A capacity has been overused for a sustained period. What happens first?',o:['New interactive operations are delayed','All jobs are cancelled immediately','The capacity resizes itself for free'],a:0,e:'Throttling starts with delays to interactive work, then rejections at 1 hour and 24 hours.'},
+   {q:'Which combination gives real-time grid alerts?',o:['Copy job, Warehouse, Power BI','Eventstream, Eventhouse, Activator','Dataflows Gen2, Lakehouse, Copilot'],a:1,e:'Real-Time Intelligence: Eventstream ingests, Eventhouse stores and queries, Activator alerts.'},
+   {q:'What is a Fabric data agent?',o:['A scheduled pipeline activity','A conversational agent grounded on governed Fabric data','A Purview scanning tool'],a:1,e:'It answers plain-English questions over Lakehouse, Warehouse, semantic model or Eventhouse data.'},
+   {q:'How does a Fabric data agent reach users in Copilot Studio?',o:['It is added as a tool to a Copilot Studio agent, keeping source permissions','It is exported as a CSV','It replaces Copilot Studio'],a:0,e:'Microsoft lists this integration as generally available (Aug 2026), with source permissions retained.'},
+   {q:'Which tool gives catalogue, lineage and sensitivity labels across Fabric?',o:['Activator','Microsoft Purview','Copy job'],a:1,e:'Purview governs Fabric items with catalogue, lineage and labels.'},
+   {q:'How do changes move from dev to test to prod?',o:['Manual copy and paste','Git integration and deployment pipelines','Mirroring'],a:1,e:'Workspaces connect to Git; deployment pipelines promote content between stages.'},
+   {q:'What do Fabric AI functions such as ai.classify need?',o:['A free trial only','A paid capacity, F2 or higher','No capacity at all'],a:1,e:'AI functions run on paid Fabric capacity (F2 or higher, or a P edition).'},
+   {q:'Which is the honest way to describe your Fabric experience?',o:['I implemented Fabric at Cisco','I’m familiar with Fabric and delivered the same patterns on Snowflake, dbt and Power BI','I administered Fabric and Azure'],a:1,e:'Your evidence file says familiar with Fabric, no Azure. Lead with the matching patterns.'}
+  ];
+  var box=document.getElementById('quizQs'), form=document.getElementById('quizForm'), score=document.getElementById('score');
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function render(){
+    var h='';
+    Q.forEach(function(item,i){
+      h+='<fieldset class="q"><legend>'+(i+1)+'. '+esc(item.q)+'</legend>';
+      item.o.forEach(function(opt,j){
+        h+='<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(opt)+'</span></label>';
+      });
+      h+='<div class="fb" id="fb'+i+'" aria-live="polite"></div></fieldset>';
+    });
+    box.innerHTML=h; score.textContent='';
+  }
+  render();
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var right=0, answered=0;
+    Q.forEach(function(item,i){
+      var sel=form.querySelector('input[name="q'+i+'"]:checked'), fb=document.getElementById('fb'+i);
+      fb.className='fb show';
+      if(!sel){ fb.classList.add('no'); fb.textContent='Not answered. Answer: '+item.o[item.a]+'. '+item.e; return; }
+      answered++;
+      if(+sel.value===item.a){ right++; fb.classList.add('ok'); fb.textContent='Correct. '+item.e; }
+      else { fb.classList.add('no'); fb.textContent='Not quite. Answer: '+item.o[item.a]+'. '+item.e; }
+    });
+    score.textContent='Score: '+right+' of '+Q.length+(answered<Q.length?' ('+(Q.length-answered)+' unanswered)':'');
+  });
+  document.getElementById('quizReset').addEventListener('click',function(){ form.reset(); render(); });
+})();
+</script>
+</body>
+</html>
